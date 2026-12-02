@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 02:25:19.981127+00:00",
+  "updated_at": "2026-12-02 06:08:23.923642+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -727,7 +727,7 @@
         "title": "Non-Farm Employment Change",
         "currency": "USD",
         "time": "2026-12-04 13:30:00+00:00",
-        "forecast": "94K",
+        "forecast": "92K",
         "previous": "165K",
         "actual": null
       },
@@ -740,6 +740,6 @@
         "actual": null
       }
     ],
-    "updated_at": "2026-12-01 08:41:51.761400+00:00"
+    "updated_at": "2026-12-02 06:08:23.923608+00:00"
   }
 }
