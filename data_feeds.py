@@ -348,6 +348,70 @@ def fetch_cftc_cot(asset: str) -> dict:
         return {}
 
 
+def fetch_cftc_cot_detail(code: str = "088691") -> dict | None:
+    """Full Legacy (futures-only) COT breakdown for ONE contract — every group's
+    long/short/spread, net, net change, % of open interest and trader counts,
+    plus total OI and the report date. Powers the dashboard's detailed COT
+    panel. Default GOLD (COMEX, 088691). Official CFTC source; newest report
+    first, so it tracks the new twice-weekly release cadence automatically."""
+    url = "https://publicreporting.cftc.gov/resource/6dca-aqww.json"
+    params = {"$where": f"cftc_contract_market_code='{code}'",
+              "$order": "report_date_as_yyyy_mm_dd DESC", "$limit": 1}
+    try:
+        r = requests.get(url, params=params, timeout=15)
+        r.raise_for_status()
+        rows = r.json()
+        if not rows:
+            return None
+        d = rows[0]
+
+        def _n(k):
+            v = d.get(k)
+            try:
+                return int(float(v)) if v not in (None, "") else 0
+            except Exception:
+                return 0
+
+        def _f(k):
+            v = d.get(k)
+            try:
+                return round(float(v), 1) if v not in (None, "") else 0.0
+            except Exception:
+                return 0.0
+
+        nc = {"long": _n("noncomm_positions_long_all"), "short": _n("noncomm_positions_short_all"),
+              "spread": _n("noncomm_postions_spread_all"),
+              "long_chg": _n("change_in_noncomm_long_all"), "short_chg": _n("change_in_noncomm_short_all"),
+              "pct_long": _f("pct_of_oi_noncomm_long_all"), "pct_short": _f("pct_of_oi_noncomm_short_all"),
+              "t_long": _n("traders_noncomm_long_all"), "t_short": _n("traders_noncomm_short_all"),
+              "t_spread": _n("traders_noncomm_spread_all")}
+        cm = {"long": _n("comm_positions_long_all"), "short": _n("comm_positions_short_all"), "spread": 0,
+              "long_chg": _n("change_in_comm_long_all"), "short_chg": _n("change_in_comm_short_all"),
+              "pct_long": _f("pct_of_oi_comm_long_all"), "pct_short": _f("pct_of_oi_comm_short_all"),
+              "t_long": _n("traders_comm_long_all"), "t_short": _n("traders_comm_short_all")}
+        nr = {"long": _n("nonrept_positions_long_all"), "short": _n("nonrept_positions_short_all"), "spread": 0,
+              "long_chg": _n("change_in_nonrept_long_all"), "short_chg": _n("change_in_nonrept_short_all"),
+              "pct_long": _f("pct_of_oi_nonrept_long_all"), "pct_short": _f("pct_of_oi_nonrept_short_all")}
+        for g in (nc, cm, nr):
+            g["net"] = g["long"] - g["short"]
+            g["net_chg"] = g["long_chg"] - g["short_chg"]
+        return {
+            "market": d.get("market_and_exchange_names"),
+            "name": d.get("contract_market_name") or "GOLD",
+            "code": code,
+            "report_date": str(d.get("report_date_as_yyyy_mm_dd", ""))[:10],
+            "oi": _n("open_interest_all"), "oi_chg": _n("change_in_open_interest_all"),
+            "traders_total": _n("traders_tot_all"),
+            "noncomm": nc, "comm": cm, "nonrept": nr,
+            "tot_rept_long": nc["long"] + cm["long"] + nc["spread"],
+            "tot_rept_short": nc["short"] + cm["short"] + nc["spread"],
+            "source": "CFTC · Legacy, Futures Only",
+        }
+    except Exception as e:
+        print(f"  [CFTC detail] {code} failed: {e}")
+        return None
+
+
 # ── Macro context (shared across layers) ─────────────────────────────────────
 
 _news_cache     = None

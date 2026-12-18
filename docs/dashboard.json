@@ -908,5 +908,53 @@
       }
     ],
     "updated_at": "2026-12-10 19:12:02.892179+00:00"
+  },
+  "cot_detail": {
+    "market": "GOLD - COMMODITY EXCHANGE INC.",
+    "code": "088691",
+    "report_date": "2026-12-16",
+    "oi": 365321,
+    "oi_chg": 501,
+    "traders_total": 256,
+    "noncomm": {
+      "long": 217323,
+      "short": 48766,
+      "spread": 55748,
+      "long_chg": 522,
+      "short_chg": -322,
+      "pct_long": 59.5,
+      "pct_short": 13.3,
+      "t_long": 127,
+      "t_short": 69,
+      "t_spread": 67,
+      "net": 168557,
+      "net_chg": 844
+    },
+    "comm": {
+      "long": 50879,
+      "short": 241254,
+      "long_chg": 967,
+      "short_chg": 1949,
+      "pct_long": 13.9,
+      "pct_short": 66.0,
+      "t_long": 47,
+      "t_short": 42,
+      "net": -190375,
+      "net_chg": -982
+    },
+    "nonrept": {
+      "long": 41371,
+      "short": 19553,
+      "long_chg": -380,
+      "short_chg": -518,
+      "pct_long": 11.3,
+      "pct_short": 5.4,
+      "net": 21818,
+      "net_chg": 138
+    },
+    "tot_rept_long": 323950,
+    "tot_rept_short": 345768,
+    "source": "CFTC \u00b7 Legacy, Futures Only",
+    "name": "GOLD"
   }
 }

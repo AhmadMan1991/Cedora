@@ -154,6 +154,17 @@ def record_news(events: list) -> None:
     _save(d)
 
 
+def record_cot_detail(detail: dict | None) -> None:
+    """Record the full gold COT breakdown (data_feeds.fetch_cftc_cot_detail)
+    for the dashboard's detailed COT panel. Leaves the last value in place if
+    this run's fetch failed, so the panel never blanks on a transient error."""
+    if not detail:
+        return
+    d = _load()
+    d["cot_detail"] = detail
+    _save(d)
+
+
 def record_cot(cot_map: dict, summary: str) -> None:
     """Record the latest COT snapshot + a rolling weekly history so the
     dashboard's COT section can show a trend, not just today's read.

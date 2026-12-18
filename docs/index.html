@@ -89,6 +89,13 @@
   th{color:var(--muted); font-weight:600; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em}
   td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
   tr:last-child td{border-bottom:none}
+  .cotchip{font-size:10.5px; font-weight:700; letter-spacing:.04em; color:var(--muted); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:3px 8px; text-transform:uppercase; white-space:nowrap}
+  .cottab{width:100%; border-collapse:collapse; font-size:12.5px; white-space:nowrap; min-width:560px}
+  .cottab th{text-align:right; color:var(--muted2); font-weight:600; font-size:10px; letter-spacing:.04em; padding:7px 10px; border-bottom:1px solid var(--line)}
+  .cottab th:first-child{text-align:left}
+  .cottab td{padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
+  .cottab td.num{text-align:right; font-variant-numeric:tabular-nums}
+  .cottab tr.cottot td{border-top:2px solid var(--line); border-bottom:none}
 
   .scn{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
   .scn .card{padding:14px}
@@ -531,6 +538,57 @@ function outlookAccuracy(a){
     <div class="small muted" style="margin-top:12px">Each day's bias is scored against the next day's realized move; neutral reads are excluded. A research metric — not a performance guarantee.</div>
   </div>`;
 }
+function cotPanel(c){
+  if(!c||!c.noncomm) return '';
+  const nf=v=> v==null?'—':Number(v).toLocaleString('en-US');
+  const sgn=v=> (v>0?'+':'')+Number(v).toLocaleString('en-US');
+  const chg=v=> `<span class="small ${v>0?'pos':v<0?'neg':'muted'}">${sgn(v)}</span>`;
+  const netCard=(sub,label,g)=>{
+    const cls=g.net>0?'pos':g.net<0?'neg':'neu';
+    return `<div class="card" style="padding:13px 14px">
+      <div class="small muted" style="letter-spacing:.05em">${esc(sub)}</div>
+      <div style="font-weight:700;font-size:12px;color:var(--text);margin-bottom:5px">${esc(label)}</div>
+      <div class="num ${cls}" style="font-size:22px;font-weight:800;line-height:1.05">${sgn(g.net)}</div>
+      <div class="small muted" style="margin-top:4px">${g.net>=0?'NET LONG':'NET SHORT'} · ${chg(g.net_chg)}</div>
+    </div>`;
+  };
+  const bar=(pl,ps)=>{ const t=(pl+ps)||1, lw=Math.max(2,Math.min(98,Math.round(pl/t*100)));
+    return `<span style="display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line)"><span style="width:${lw}%;background:var(--green)"></span><span style="width:${100-lw}%;background:var(--red)"></span></span>`; };
+  const grpRow=(name,sub,g)=>`<tr>
+    <td><div style="font-weight:700">${esc(name)}</div><div class="small muted">${esc(sub)}</div></td>
+    <td class="num"><b>${nf(g.long)}</b> ${chg(g.long_chg)}${g.t_long?`<div class="small muted">👤 ${g.t_long}${g.t_spread?` · spr ${g.t_spread}`:''}</div>`:''}</td>
+    <td class="num"><b>${nf(g.short)}</b> ${chg(g.short_chg)}${g.t_short?`<div class="small muted">👤 ${g.t_short}</div>`:''}</td>
+    <td class="num">${g.spread?nf(g.spread):'—'}</td>
+    <td class="num ${g.net>0?'pos':'neg'}"><b>${sgn(g.net)}</b></td>
+    <td style="min-width:132px">${bar(g.pct_long,g.pct_short)}<div class="small" style="display:flex;justify-content:space-between;margin-top:3px"><span class="pos">${g.pct_long}%</span><span class="neg">${g.pct_short}%</span></div></td>
+  </tr>`;
+  const chips=['LEGACY','Futures Only','CFTC '+c.code,'COMEX',c.report_date]
+    .map(x=>`<span class="cotchip">${esc(x)}</span>`).join('');
+  return `<h2 class="sec">COT positioning · Gold</h2>
+  <div class="card">
+    <div style="font-weight:800;color:var(--gold);font-size:15px">${esc(c.market||'GOLD')}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 14px">${chips}</div>
+    <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+      ${netCard('SPECULATORS','Non-Commercial',c.noncomm)}
+      ${netCard('PRODUCERS & HEDGERS','Commercial',c.comm)}
+      ${netCard('RETAIL','Non-Reportable',c.nonrept)}
+    </div>
+    <div style="overflow-x:auto;margin-top:14px">
+      <table class="cottab"><thead><tr>
+        <th>Group</th><th class="num">Long</th><th class="num">Short</th><th class="num">Spreads</th><th class="num">Net</th><th>% of OI · L / S</th>
+      </tr></thead><tbody>
+        ${grpRow('Speculators','Non-Commercial',c.noncomm)}
+        ${grpRow('Producers & Hedgers','Commercial',c.comm)}
+        ${grpRow('Retail','Non-Reportable',c.nonrept)}
+        <tr class="cottot"><td><b>Total</b><div class="small muted">${nf(c.traders_total)} reportable traders</div></td>
+          <td class="num"><b>${nf(c.tot_rept_long)}</b></td><td class="num"><b>${nf(c.tot_rept_short)}</b></td>
+          <td class="num">—</td><td class="num">—</td>
+          <td class="small muted">Open interest <b style="color:var(--text)">${nf(c.oi)}</b> ${chg(c.oi_chg)}</td></tr>
+      </tbody></table>
+    </div>
+    <div class="small muted" style="margin-top:12px">Official CFTC · ${esc(c.source||'Legacy, Futures Only')} · report <b style="color:var(--text)">${esc(c.report_date)}</b>. CFTC now publishes <b>twice weekly</b> (Wed &amp; Fri) — the dashboard always shows the latest release.</div>
+  </div>`;
+}
 function cot(c){
   if(!c||!c.data) return '';
   const rows=Object.entries(c.data).map(([k,v])=>{
@@ -541,7 +599,7 @@ function cot(c){
       <td class="num">${v.cot_index??'—'}</td>
       <td><span class="chip ${biasClass(v.signal)}">${esc(v.signal||'—')}</span></td></tr>`;
   }).join('');
-  return `<h2 class="sec">COT positioning ${c.summary?`· <span class="muted" style="text-transform:none;font-weight:400">${esc(c.summary)}</span>`:''}</h2>
+  return `<h2 class="sec">COT · all markets ${c.summary?`· <span class="muted" style="text-transform:none;font-weight:400">${esc(c.summary)}</span>`:''}</h2>
     <div class="card"><table><thead><tr><th>Market</th><th class="num">Net</th><th class="num">Δ wk</th><th class="num">Index</th><th>Signal</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
@@ -562,6 +620,7 @@ function render(d){
     scenarios(d.scenarios) +
     brief(d.daily_brief) +
     analytics(d) +
+    cotPanel(d.cot_detail) +
     cot(d.cot) +
     news(d.news);
   decorate();
