@@ -21,9 +21,8 @@ TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 TELEGRAM_URL     = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
 
 TWELVEDATA_KEY   = os.environ.get("TWELVEDATA_KEY", "")
-# No LLM in the pipeline. All narrative/synthesis (Ollama, Gemini) was removed —
-# the engine is fully deterministic: signals, levels, COT, scenarios,
-# performance. No LLM API key is needed to run anything.
+# No LLM in the pipeline — the engine is fully deterministic: outlook, levels,
+# COT, scenarios, performance. No AI/LLM API key is needed to run anything.
 
 # GitHub Pages URL for the dashboard (repo made public, Pages serving /docs).
 # Override via env var if you host it elsewhere (Cloudflare Pages, Vercel, a
