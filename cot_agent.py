@@ -57,14 +57,17 @@ def run_cot_agent() -> dict:
     except Exception as e:
         print(f"  ⚠ dashboard export failed: {e}")
 
-    # Full GOLD breakdown for the detailed COT panel (official CFTC, legacy
-    # futures-only). Newest report first, so it follows the twice-weekly cadence.
+    # Full per-market breakdown for the detailed COT panel (official CFTC,
+    # legacy futures-only), every market in COT_DETAIL_CODES. Newest report
+    # first, so it follows the new twice-weekly cadence automatically.
     try:
-        from data_feeds import fetch_cftc_cot_detail
-        detail = fetch_cftc_cot_detail("088691")
+        from data_feeds import fetch_all_cot_detail
+        detail = fetch_all_cot_detail()
         dash.record_cot_detail(detail)
-        if detail:
-            print(f"  COT detail (GOLD) recorded — report {detail['report_date']}")
+        if detail and detail.get("order"):
+            syms = ", ".join(detail["order"])
+            rd = (detail["markets"].get(detail["order"][0]) or {}).get("report_date", "?")
+            print(f"  COT detail recorded for {len(detail['order'])} markets ({syms}) — report {rd}")
     except Exception as e:
         print(f"  ⚠ COT detail failed: {e}")
 

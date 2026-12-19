@@ -348,7 +348,7 @@ def fetch_cftc_cot(asset: str) -> dict:
         return {}
 
 
-def fetch_cftc_cot_detail(code: str = "088691") -> dict | None:
+def fetch_cftc_cot_detail(code: str = "088691", symbol: str | None = None) -> dict | None:
     """Full Legacy (futures-only) COT breakdown for ONE contract — every group's
     long/short/spread, net, net change, % of open interest and trader counts,
     plus total OI and the report date. Powers the dashboard's detailed COT
@@ -396,6 +396,7 @@ def fetch_cftc_cot_detail(code: str = "088691") -> dict | None:
             g["net"] = g["long"] - g["short"]
             g["net_chg"] = g["long_chg"] - g["short_chg"]
         return {
+            "symbol": symbol or code,
             "market": d.get("market_and_exchange_names"),
             "name": d.get("contract_market_name") or "GOLD",
             "code": code,
@@ -410,6 +411,26 @@ def fetch_cftc_cot_detail(code: str = "088691") -> dict | None:
     except Exception as e:
         print(f"  [CFTC detail] {code} failed: {e}")
         return None
+
+
+def fetch_all_cot_detail() -> dict:
+    """Full COT breakdown for EVERY market in COT_DETAIL_CODES, for the
+    dashboard's detailed COT panel (market switcher). Returns
+    {order:[symbols], markets:{symbol: detail}} — only markets that returned
+    data are included, so a single failed contract never blanks the rest."""
+    from config import COT_DETAIL_CODES
+    out = {}
+    order = []
+    for sym, code in COT_DETAIL_CODES.items():
+        try:
+            det = fetch_cftc_cot_detail(code, symbol=sym)
+        except Exception as e:
+            print(f"  [CFTC detail] {sym} ({code}) failed: {e}")
+            det = None
+        if det:
+            out[sym] = det
+            order.append(sym)
+    return {"order": order, "markets": out}
 
 
 # ── Macro context (shared across layers) ─────────────────────────────────────

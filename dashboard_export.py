@@ -158,7 +158,7 @@ def record_cot_detail(detail: dict | None) -> None:
     """Record the full gold COT breakdown (data_feeds.fetch_cftc_cot_detail)
     for the dashboard's detailed COT panel. Leaves the last value in place if
     this run's fetch failed, so the panel never blanks on a transient error."""
-    if not detail:
+    if not detail or not (detail.get("markets") if isinstance(detail, dict) else detail):
         return
     d = _load()
     d["cot_detail"] = detail

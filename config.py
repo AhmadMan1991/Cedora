@@ -139,6 +139,18 @@ SIGNAL_ENABLED = os.environ.get("SIGNALS", "0") == "1"
 # SIGNAL_SYMBOLS="XAUUSD,BTCUSD,EURUSD" to go back to the old tradable set.
 SIGNAL_SYMBOLS = [s.strip().upper() for s in os.environ.get("SIGNAL_SYMBOLS", "").split(",") if s.strip()] \
     or list(OUTLOOK_SYMBOLS)
+
+# CFTC legacy-report contract codes for the detailed COT panel — one per market.
+# USDJPY maps to the Japanese Yen contract (JPY/USD, the inverse of USDJPY);
+# the panel shows each contract's real CFTC name so that's unambiguous.
+COT_DETAIL_CODES = {
+    "XAUUSD": "088691",  # GOLD - COMMODITY EXCHANGE INC.
+    "BTCUSD": "133741",  # BITCOIN - CHICAGO MERCANTILE EXCHANGE
+    "EURUSD": "099741",  # EURO FX - CHICAGO MERCANTILE EXCHANGE
+    "NAS100": "209742",  # NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE
+    "USDJPY": "097741",  # JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE
+    "GBPUSD": "096742",  # BRITISH POUND - CHICAGO MERCANTILE EXCHANGE
+}
 SIGNAL_MIN_BIAS   = float(os.environ.get("SIGNAL_MIN_BIAS") or 0.45)  # |bias.norm| needed to fire
 #   0.45 = the outlook's own "BULLISH"/"BEARISH" threshold (below it is MILDLY/
 #   NEUTRAL → stand aside). This weighted multi-timeframe vote replaces the old

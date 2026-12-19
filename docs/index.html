@@ -96,6 +96,10 @@
   .cottab td{padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top}
   .cottab td.num{text-align:right; font-variant-numeric:tabular-nums}
   .cottab tr.cottot td{border-top:2px solid var(--line); border-bottom:none}
+  .cot-tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+  .cot-tab{cursor:pointer; background:var(--bg); border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:5px 11px; font-size:12.5px; font-weight:700}
+  .cot-tab:hover{color:var(--text)}
+  .cot-tab.active{background:color-mix(in srgb,var(--gold) 14%,transparent); border-color:var(--gold); color:var(--gold)}
 
   .scn{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
   .scn .card{padding:14px}
@@ -538,8 +542,15 @@ function outlookAccuracy(a){
     <div class="small muted" style="margin-top:12px">Each day's bias is scored against the next day's realized move; neutral reads are excluded. A research metric — not a performance guarantee.</div>
   </div>`;
 }
-function cotPanel(c){
-  if(!c||!c.noncomm) return '';
+function cotPanel(cd){
+  if(!cd) return '';
+  let order, markets;
+  if(cd.markets){ markets=cd.markets; order=(cd.order&&cd.order.length)?cd.order:Object.keys(markets); }
+  else if(cd.noncomm){ markets={[cd.symbol||'GOLD']:cd}; order=[cd.symbol||'GOLD']; }
+  else return '';
+  order=order.filter(s=>markets[s]&&markets[s].noncomm);
+  if(!order.length) return '';
+  const LBL={XAUUSD:'Gold',BTCUSD:'BTC',EURUSD:'EUR',NAS100:'NAS100',USDJPY:'JPY',GBPUSD:'GBP'};
   const nf=v=> v==null?'—':Number(v).toLocaleString('en-US');
   const sgn=v=> (v>0?'+':'')+Number(v).toLocaleString('en-US');
   const chg=v=> `<span class="small ${v>0?'pos':v<0?'neg':'muted'}">${sgn(v)}</span>`;
@@ -562,31 +573,37 @@ function cotPanel(c){
     <td class="num ${g.net>0?'pos':'neg'}"><b>${sgn(g.net)}</b></td>
     <td style="min-width:132px">${bar(g.pct_long,g.pct_short)}<div class="small" style="display:flex;justify-content:space-between;margin-top:3px"><span class="pos">${g.pct_long}%</span><span class="neg">${g.pct_short}%</span></div></td>
   </tr>`;
-  const chips=['LEGACY','Futures Only','CFTC '+c.code,'COMEX',c.report_date]
-    .map(x=>`<span class="cotchip">${esc(x)}</span>`).join('');
-  return `<h2 class="sec">COT positioning · Gold</h2>
+  const cotOne=(c)=>{
+    const chips=['LEGACY','Futures Only','CFTC '+c.code,c.report_date]
+      .map(x=>`<span class="cotchip">${esc(x)}</span>`).join('');
+    return `<div style="font-weight:800;color:var(--gold);font-size:15px">${esc(c.market||c.name||'')}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 14px">${chips}</div>
+      <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+        ${netCard('SPECULATORS','Non-Commercial',c.noncomm)}
+        ${netCard('PRODUCERS & HEDGERS','Commercial',c.comm)}
+        ${netCard('RETAIL','Non-Reportable',c.nonrept)}
+      </div>
+      <div style="overflow-x:auto;margin-top:14px">
+        <table class="cottab"><thead><tr>
+          <th>Group</th><th class="num">Long</th><th class="num">Short</th><th class="num">Spreads</th><th class="num">Net</th><th>% of OI · L / S</th>
+        </tr></thead><tbody>
+          ${grpRow('Speculators','Non-Commercial',c.noncomm)}
+          ${grpRow('Producers &amp; Hedgers','Commercial',c.comm)}
+          ${grpRow('Retail','Non-Reportable',c.nonrept)}
+          <tr class="cottot"><td><b>Total</b><div class="small muted">${nf(c.traders_total)} reportable traders</div></td>
+            <td class="num"><b>${nf(c.tot_rept_long)}</b></td><td class="num"><b>${nf(c.tot_rept_short)}</b></td>
+            <td class="num">—</td><td class="num">—</td>
+            <td class="small muted">Open interest <b style="color:var(--text)">${nf(c.oi)}</b> ${chg(c.oi_chg)}</td></tr>
+        </tbody></table>
+      </div>
+      <div class="small muted" style="margin-top:12px">Official CFTC · ${esc(c.source||'Legacy, Futures Only')} · report <b style="color:var(--text)">${esc(c.report_date)}</b>. CFTC now publishes <b>twice weekly</b> (Wed &amp; Fri) — always the latest release.</div>`;
+  };
+  const tabs=order.map((s,i)=>`<button class="cot-tab${i?'':' active'}" data-sym="${esc(s)}">${esc(LBL[s]||s)}</button>`).join('');
+  const panels=order.map((s,i)=>`<div class="cot-mkt" data-sym="${esc(s)}"${i?' hidden':''}>${cotOne(markets[s])}</div>`).join('');
+  return `<h2 class="sec">COT positioning</h2>
   <div class="card">
-    <div style="font-weight:800;color:var(--gold);font-size:15px">${esc(c.market||'GOLD')}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin:9px 0 14px">${chips}</div>
-    <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
-      ${netCard('SPECULATORS','Non-Commercial',c.noncomm)}
-      ${netCard('PRODUCERS & HEDGERS','Commercial',c.comm)}
-      ${netCard('RETAIL','Non-Reportable',c.nonrept)}
-    </div>
-    <div style="overflow-x:auto;margin-top:14px">
-      <table class="cottab"><thead><tr>
-        <th>Group</th><th class="num">Long</th><th class="num">Short</th><th class="num">Spreads</th><th class="num">Net</th><th>% of OI · L / S</th>
-      </tr></thead><tbody>
-        ${grpRow('Speculators','Non-Commercial',c.noncomm)}
-        ${grpRow('Producers & Hedgers','Commercial',c.comm)}
-        ${grpRow('Retail','Non-Reportable',c.nonrept)}
-        <tr class="cottot"><td><b>Total</b><div class="small muted">${nf(c.traders_total)} reportable traders</div></td>
-          <td class="num"><b>${nf(c.tot_rept_long)}</b></td><td class="num"><b>${nf(c.tot_rept_short)}</b></td>
-          <td class="num">—</td><td class="num">—</td>
-          <td class="small muted">Open interest <b style="color:var(--text)">${nf(c.oi)}</b> ${chg(c.oi_chg)}</td></tr>
-      </tbody></table>
-    </div>
-    <div class="small muted" style="margin-top:12px">Official CFTC · ${esc(c.source||'Legacy, Futures Only')} · report <b style="color:var(--text)">${esc(c.report_date)}</b>. CFTC now publishes <b>twice weekly</b> (Wed &amp; Fri) — the dashboard always shows the latest release.</div>
+    <div class="cot-tabs">${tabs}</div>
+    ${panels}
   </div>`;
 }
 function cot(c){
@@ -651,6 +668,19 @@ function decorate(){
     vis.forEach(a=>{ const s=document.getElementById(a.getAttribute('href').slice(1)); if(s&&s.getBoundingClientRect().top<=96) cur=a; });
     vis.forEach(a=>a.classList.toggle('active', a===cur)); };
   window.addEventListener('scroll', spy, {passive:true}); spy();
+
+  // COT market switcher tabs
+  const cotTabs=document.querySelector('#app .cot-tabs');
+  if(cotTabs){
+    const card=cotTabs.closest('.card');
+    cotTabs.querySelectorAll('.cot-tab').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const sym=btn.getAttribute('data-sym');
+        cotTabs.querySelectorAll('.cot-tab').forEach(b=>b.classList.toggle('active', b===btn));
+        card.querySelectorAll('.cot-mkt').forEach(m=>{ m.hidden = m.getAttribute('data-sym')!==sym; });
+      });
+    });
+  }
 }
 
 /* theme toggle */
