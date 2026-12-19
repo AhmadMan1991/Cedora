@@ -588,7 +588,7 @@ function cotPanel(cd){
           <th>Group</th><th class="num">Long</th><th class="num">Short</th><th class="num">Spreads</th><th class="num">Net</th><th>% of OI · L / S</th>
         </tr></thead><tbody>
           ${grpRow('Speculators','Non-Commercial',c.noncomm)}
-          ${grpRow('Producers &amp; Hedgers','Commercial',c.comm)}
+          ${grpRow('Producers & Hedgers','Commercial',c.comm)}
           ${grpRow('Retail','Non-Reportable',c.nonrept)}
           <tr class="cottot"><td><b>Total</b><div class="small muted">${nf(c.traders_total)} reportable traders</div></td>
             <td class="num"><b>${nf(c.tot_rept_long)}</b></td><td class="num"><b>${nf(c.tot_rept_short)}</b></td>
