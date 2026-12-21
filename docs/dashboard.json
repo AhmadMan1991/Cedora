@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 15:08:33.272389+00:00",
+  "updated_at": "2026-12-21 19:40:17.438518+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -891,71 +891,43 @@
   "news": {
     "events": [
       {
-        "title": "Federal Funds Rate",
+        "impact": "medium",
+        "title": "CB Consumer Confidence",
         "currency": "USD",
-        "time": "2026-12-09 19:00:00+00:00",
-        "forecast": "4.25%",
-        "previous": "4.00%",
+        "time": "2026-12-22 15:00:00+00:00",
+        "forecast": "101.6",
+        "previous": "103.3",
         "actual": null
       },
       {
-        "title": "FOMC Economic Projections",
+        "impact": "high",
+        "title": "Core PCE Price Index m/m",
         "currency": "USD",
-        "time": "2026-12-09 19:00:00+00:00",
-        "forecast": "",
-        "previous": "",
-        "actual": null
-      },
-      {
-        "title": "FOMC Statement",
-        "currency": "USD",
-        "time": "2026-12-09 19:00:00+00:00",
-        "forecast": "",
-        "previous": "",
-        "actual": null
-      },
-      {
-        "title": "FOMC Press Conference",
-        "currency": "USD",
-        "time": "2026-12-09 19:30:00+00:00",
-        "forecast": "",
-        "previous": "",
-        "actual": null
-      },
-      {
-        "title": "Core CPI m/m",
-        "currency": "USD",
-        "time": "2026-12-10 13:30:00+00:00",
+        "time": "2026-12-23 13:30:00+00:00",
         "forecast": "0.2%",
         "previous": "0.3%",
         "actual": null
       },
       {
-        "title": "Core CPI y/y",
+        "impact": "high",
+        "title": "Final GDP q/q",
         "currency": "USD",
-        "time": "2026-12-10 13:30:00+00:00",
-        "forecast": "2.9%",
-        "previous": "2.6%",
+        "time": "2026-12-23 13:30:00+00:00",
+        "forecast": "4.3%",
+        "previous": "4.3%",
         "actual": null
       },
       {
-        "title": "CPI m/m",
+        "impact": "medium",
+        "title": "Final GDP Price Index q/q",
         "currency": "USD",
-        "time": "2026-12-10 13:30:00+00:00",
-        "forecast": "-0.1%",
-        "previous": "0.4%",
-        "actual": null
-      },
-      {
-        "title": "CPI y/y",
-        "currency": "USD",
-        "time": "2026-12-10 13:30:00+00:00",
-        "forecast": "3.7%",
-        "previous": "3.7%",
+        "time": "2026-12-23 13:30:00+00:00",
+        "forecast": "1.9%",
+        "previous": "1.9%",
         "actual": null
       }
     ],
-    "updated_at": "2026-12-10 19:12:02.892179+00:00"
+    "updated_at": "2026-12-21 19:40:17.438446+00:00"
   },
   "cot_detail": {
     "order": [
