@@ -1,0 +1,70 @@
+name: Marketing post (manual)
+
+# Sends one ready-to-publish marketing post to Telegram: an optional video or
+# image (a file attached to a GitHub release of this repo), its caption, and an
+# optional longer text after it. Triggered by hand or from the command line:
+#   gh workflow run marketing_post.yml -f tag=... -f file=... -f caption=...
+# The bot token stays in the TELEGRAM_TOKEN secret; nothing is committed.
+
+on:
+  workflow_dispatch:
+    inputs:
+      chat_id:
+        description: "Telegram chat"
+        default: "-1002887170938"
+      tag:
+        description: "Release tag holding the media (empty for text only)"
+        default: ""
+      file:
+        description: "File name in that release (.mp4 = video, .jpg/.png = photo)"
+        default: ""
+      caption:
+        description: "Caption under the media (HTML, up to 1024 characters)"
+        default: ""
+      text:
+        description: "Longer message sent after the media (HTML, optional)"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TG: ${{ secrets.TELEGRAM_TOKEN }}
+      CHAT: ${{ inputs.chat_id }}
+      TAG: ${{ inputs.tag }}
+      FILE: ${{ inputs.file }}
+      CAPTION: ${{ inputs.caption }}
+      TEXT: ${{ inputs.text }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch the media
+        if: inputs.tag != '' && inputs.file != ''
+        run: gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$FILE" -D media
+
+      - name: Send the media with its caption
+        if: inputs.tag != '' && inputs.file != ''
+        run: |
+          case "$FILE" in
+            *.mp4|*.mov) method=sendVideo; field=video; extra="--form-string supports_streaming=true" ;;
+            *)           method=sendPhoto; field=photo; extra="" ;;
+          esac
+          code=$(curl -s -o resp.json -w '%{http_code}' "https://api.telegram.org/bot${TG}/${method}" \
+            --form-string "chat_id=${CHAT}" --form-string "caption=${CAPTION}" --form-string "parse_mode=HTML" \
+            $extra -F "${field}=@media/${FILE}")
+          echo "Telegram ${method}: HTTP ${code}"
+          python3 -c "import json;d=json.load(open('resp.json'));print('ok' if d.get('ok') else d.get('description'))"
+          [ "$code" = 200 ]
+
+      - name: Send the longer text
+        if: inputs.text != ''
+        run: |
+          code=$(curl -s -o resp.json -w '%{http_code}' "https://api.telegram.org/bot${TG}/sendMessage" \
+            --form-string "chat_id=${CHAT}" --form-string "text=${TEXT}" --form-string "parse_mode=HTML" \
+            --form-string "disable_web_page_preview=true")
+          echo "Telegram sendMessage: HTTP ${code}"
+          python3 -c "import json;d=json.load(open('resp.json'));print('ok' if d.get('ok') else d.get('description'))"
+          [ "$code" = 200 ]
