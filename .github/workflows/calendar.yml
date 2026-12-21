@@ -1,0 +1,53 @@
+name: Economic calendar (website)
+
+# Keeps the website's economic calendar current: this week's high- and
+# medium-impact USD releases, written to docs/dashboard.json. Dashboard only:
+# no Telegram, and the news agent's alert state is not touched. Commits only
+# when the calendar changed. Hourly, every day (the feed rolls to the new week
+# on Sunday); the source rate-limits frequent polling, so hourly is the cadence.
+
+on:
+  schedule:
+    - cron: '20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendar
+  cancel-in-progress: false
+
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Refresh the calendar
+        run: python main.py --layer calendar
+
+      - name: Commit if it changed
+        run: |
+          git config user.name  "trading-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add docs/dashboard.json
+          if git diff --staged --quiet; then
+            echo "calendar unchanged, nothing to commit"
+          else
+            git commit -m "chore: economic calendar [skip ci]"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "push attempt $i failed, retrying..."
+              git rebase --abort 2>/dev/null || true
+              sleep $((RANDOM % 10 + 5))
+            done
+          fi

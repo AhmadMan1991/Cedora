@@ -382,7 +382,7 @@ if __name__ == "__main__":
     parser.add_argument("--layer", default=None,
                         choices=["cot", "cot_map", "gold_bias", "signals",
                                  "performance", "news", "news_weekly", "tracer",
-                                 "cot_weekly", "daily_brief", "outlook", "backtest"])
+                                 "cot_weekly", "daily_brief", "outlook", "backtest", "calendar"])
     parser.add_argument("--asset",  default=None)   # kept for backtest compat; engine itself is gold-only
     parser.add_argument("--bars",   type=int, default=2000)
     parser.add_argument("--window", type=int, default=500)
@@ -417,6 +417,9 @@ if __name__ == "__main__":
             run_daily_brief_layer()
         elif args.layer == "outlook":
             run_outlook_layer()
+        elif args.layer == "calendar":
+            from calendar_dashboard import run_calendar_dashboard
+            run_calendar_dashboard()
         elif args.layer == "backtest":
             run_backtest_layer(assets, args.bars, args.window)
         print("\n  ✅ run complete")
