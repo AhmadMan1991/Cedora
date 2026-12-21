@@ -62,10 +62,20 @@ ASSET = "XAUUSD"
 _NOTIFY_STATE = Path("data") / "notify_state.json"
 
 
+def _quiet() -> bool:
+    """QUIET=1: an hourly dashboard-only refresh between the Telegram slots.
+    Nothing is posted and the notify state is left untouched, so a change seen
+    in a quiet hour is still sent at the next 4-hour slot."""
+    import os
+    return os.environ.get("QUIET") == "1"
+
+
 def _should_notify(key: str, value: str) -> bool:
     """True only if `value` for `key` differs from what we last Telegram-sent,
     or if we haven't sent this key yet today (UTC). Persisted in data/ so it
     survives across GitHub Actions runs the same way the other state files do."""
+    if _quiet():
+        return False
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     state = {}
     if _NOTIFY_STATE.exists():
@@ -415,8 +425,9 @@ if __name__ == "__main__":
     except Exception:
         err = traceback.format_exc()
         print(err)
-        try:
-            telegram.send_error(err[-400:])
-        except Exception:
-            pass
+        if not _quiet():
+            try:
+                telegram.send_error(err[-400:])
+            except Exception:
+                pass
         sys.exit(1)

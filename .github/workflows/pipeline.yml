@@ -2,52 +2,49 @@ name: Gold Pipeline
 
 on:
   schedule:
-    # EVERY 4 HOURS, weekdays, starting 07:00 Europe/Amsterdam — fires at local
-    # 07:00, 11:00, 15:00, 19:00, 23:00. The "Amsterdam time gate" step below is
-    # what enforces that; the cron just has to fire at every UTC hour that maps
-    # to one of those local hours in EITHER season (DST-correct, GitHub cron is
-    # UTC-only and does not follow DST):
-    #   winter CET  (UTC+1): local 07/11/15/19/23 = UTC 06/10/14/18/22
-    #   summer CEST (UTC+2): local 07/11/15/19/23 = UTC 05/09/13/17/21
-    # Union of those UTC hours is the cron below; the gate lets exactly the 5
-    # that land on a 4-hour slot through, so you get 5 runs/day in any season.
-    #
-    # Runs the full chain as ONE job so every step sees the previous step's
-    # fresh output (COT -> Gold Bias -> Outlook -> Signals -> Performance).
-    #
-    # Offset to :08 instead of :00 — GitHub's own docs warn that scheduled
-    # workflows queued at the top of the hour get delayed or silently dropped
-    # under platform load.
-    - cron: '8 5,6,9,10,13,14,17,18,21,22 * * 1-5'
+    # EVERY HOUR while gold trades (Sun 22:00 UTC to Fri night), so the website
+    # dashboard is never more than an hour old and a dropped GitHub run is
+    # covered an hour later. Telegram still posts only on the 4-hour slots from
+    # 07:00 Europe/Amsterdam (07/11/15/19/23 local, DST-correct): the gate below
+    # marks every other hour QUIET=1, which refreshes the dashboard only.
+    # Offset to :08: GitHub drops or delays jobs queued at the top of the hour.
+    - cron: '8 * * * 1-5'
+    - cron: '8 22,23 * * 0'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+# one run at a time, so an hourly run never races the previous one's push
+concurrency:
+  group: gold-pipeline
+  cancel-in-progress: false
 
 jobs:
   pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # Fire only on a 4-hour slot from 07:00 Europe/Amsterdam (07/11/15/19/23
-      # local), DST-correct. The cron fires at more UTC hours than needed; this
-      # gate lets through only the local hours where (hour mod 4 == 3) and
-      # hour >= 7 — i.e. 7, 11, 15, 19, 23. Manual runs always proceed.
+      # Every hour runs; only the 4-hour Amsterdam slots (07/11/15/19/23 local,
+      # DST-correct) post to Telegram. Other hours set quiet=1: dashboard only.
+      # Manual runs post as before.
       - name: Amsterdam 4-hour gate
         id: gate
         run: |
+          echo "run=true" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "Manual run — proceeding."
-            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+            echo "Manual run, Telegram on."
+            echo "quiet=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
           h=$((10#$(TZ=Europe/Amsterdam date +%H)))
           echo "Amsterdam local hour: $h"
-          if [ "$h" -ge 7 ] && [ $((h % 4)) -eq 3 ]; then
-            echo "On a 4-hour slot (07/11/15/19/23) — proceeding."
-            echo "run=true" >> "$GITHUB_OUTPUT"
+          dow=$(TZ=Europe/Amsterdam date +%u)   # 7 = Sunday: market reopening, stay quiet
+          if [ "$dow" -ne 7 ] && [ "$h" -ge 7 ] && [ $((h % 4)) -eq 3 ]; then
+            echo "4-hour slot (07/11/15/19/23): Telegram on."
+            echo "quiet=0" >> "$GITHUB_OUTPUT"
           else
-            echo "Not a 4-hour slot from 07:00 Amsterdam — skipping this fire."
-            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Between slots: dashboard refresh only, no Telegram."
+            echo "quiet=1" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v4
@@ -68,6 +65,7 @@ jobs:
           TELEGRAM_TOKEN:    ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID:  ${{ secrets.TELEGRAM_CHAT_ID }}
           TWELVEDATA_KEY:    ${{ secrets.TWELVEDATA_KEY }}
+          QUIET:             ${{ steps.gate.outputs.quiet }}
         run: python main.py
 
       - name: Commit dashboard + state
