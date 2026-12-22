@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 21:31:25.953258+00:00",
+  "updated_at": "2026-12-22 01:20:21.791992+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -20,9 +20,9 @@
           "date": "2026-12-16",
           "source": "CFTC (official)"
         },
-        "dollar_bias": "USD_WEAK"
+        "dollar_bias": "USD_NEUTRAL"
       },
-      "timestamp": "2026-12-21 21:31:18.149461+00:00",
+      "timestamp": "2026-12-22 01:20:16.330135+00:00",
       "chart": null
     }
   ],
@@ -144,7 +144,7 @@
       "GBPUSD": null
     },
     "summary": "1/6 markets reporting. 1 bullish, 0 bearish, 0 neutral. Most extreme: XAUUSD at 19/100 (crowded short).",
-    "timestamp": "2026-12-21 21:31:13.244103+00:00"
+    "timestamp": "2026-12-22 01:20:13.775572+00:00"
   },
   "cot_history": [
     {
@@ -398,6 +398,24 @@
         "USDJPY": null,
         "GBPUSD": null
       }
+    },
+    {
+      "date": "2026-12-22",
+      "data": {
+        "XAUUSD": {
+          "net": 168557,
+          "change": 844,
+          "cot_index": 19,
+          "signal": "BULLISH",
+          "date": "2026-12-16",
+          "source": "CFTC (official)"
+        },
+        "BTCUSD": null,
+        "EURUSD": null,
+        "NAS100": null,
+        "USDJPY": null,
+        "GBPUSD": null
+      }
     }
   ],
   "scenarios": {
@@ -408,13 +426,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "1H",
-      "price": 3618.33,
-      "support": 3612.19,
+      "price": 3607.37,
+      "support": 3604.51,
       "resistance": 3687.86,
       "external_high": 3852.46,
-      "external_low": 3612.19,
+      "external_low": 3604.51,
       "bos": "BEARISH",
-      "updated_at": "2026-12-21 21:31:19.823084+00:00",
+      "updated_at": "2026-12-22 01:20:16.901706+00:00",
       "chart": "charts/scenario_1H.png"
     },
     "4H": {
@@ -424,13 +442,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "4H",
-      "price": 3618.33,
-      "support": 3612.19,
+      "price": 3607.37,
+      "support": 3604.51,
       "resistance": 3726.08,
       "external_high": 4149.01,
       "external_low": 3426.48,
       "bos": "BEARISH",
-      "updated_at": "2026-12-21 21:31:20.465354+00:00",
+      "updated_at": "2026-12-22 01:20:17.294088+00:00",
       "chart": "charts/scenario_4H.png"
     },
     "Daily": {
@@ -439,13 +457,13 @@
         "EMA stack bearish (20<50<200)"
       ],
       "timeframe": "Daily",
-      "price": 3618.33,
+      "price": 3607.37,
       "support": 3426.73,
       "resistance": 3923.35,
       "external_high": 5595.46,
       "external_low": 3426.73,
       "bos": null,
-      "updated_at": "2026-12-21 21:31:21.041300+00:00",
+      "updated_at": "2026-12-22 01:20:17.676566+00:00",
       "chart": "charts/scenario_Daily.png"
     },
     "Weekly": {
@@ -454,13 +472,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "Weekly",
-      "price": 3618.33,
+      "price": 3607.37,
       "support": 3426.73,
       "resistance": 4889.7,
       "external_high": 5595.46,
       "external_low": 1810.46,
       "bos": "BEARISH",
-      "updated_at": "2026-12-21 21:31:21.599311+00:00",
+      "updated_at": "2026-12-22 01:20:18.071238+00:00",
       "chart": "charts/scenario_Weekly.png"
     }
   },
@@ -471,12 +489,12 @@
         "name": "Gold",
         "emoji": "\ud83e\udd47",
         "decimals": 2,
-        "price": 3618.32797,
+        "price": 3607.37005,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
-          "norm": -0.87,
-          "score": -10.0
+          "norm": -1.0,
+          "score": -11.5
         },
         "structure": {
           "h4": "BEARISH",
@@ -488,7 +506,7 @@
           "daily": -1,
           "ema": -1,
           "h4": -1,
-          "bos": 0,
+          "bos": -1,
           "position": -1
         },
         "levels": {
@@ -500,14 +518,14 @@
           "pmh": 4148.9502,
           "pml": 3426.72998,
           "week_high": 3687.85957,
-          "week_low": 3612.19477,
-          "h4_high": 3631.47765,
-          "h4_low": 3613.84771,
-          "pos_in_week_pct": 3.3
+          "week_low": 3604.51285,
+          "h4_high": 3630.02759,
+          "h4_low": 3612.19477,
+          "pos_in_week_pct": 0.0
         },
         "scenarios": {
           "bull": {
-            "trigger": 3631.47765,
+            "trigger": 3630.02759,
             "targets": [
               3687.85957,
               3747.73999,
@@ -515,28 +533,26 @@
             ]
           },
           "bear": {
-            "trigger": 3613.8918,
+            "trigger": 3604.51285,
             "targets": [
-              3613.84771,
-              3612.19477,
               3426.72998
             ]
           }
         },
         "volatility": {
-          "adr": 66.79575428571431,
-          "today_range": 9.28785999999991,
-          "used_pct": 13.9,
+          "adr": 67.95481714285718,
+          "today_range": 25.514740000000074,
+          "used_pct": 37.5,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-21 21:31:21.959206+00:00"
+        "timestamp": "2026-12-22 01:20:18.368904+00:00"
       },
       {
         "symbol": "EURUSD",
         "name": "Euro",
         "emoji": "\ud83c\uddea\ud83c\uddfa",
         "decimals": 5,
-        "price": 1.0700910091400146,
+        "price": 1.0697474479675293,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -566,13 +582,13 @@
           "pml": 1.08643,
           "week_high": 1.07182,
           "week_low": 1.06558,
-          "h4_high": 1.071237325668335,
-          "h4_low": 1.0694043636322021,
-          "pos_in_week_pct": 32.0
+          "h4_high": 1.0713521242141724,
+          "h4_low": 1.0697474479675293,
+          "pos_in_week_pct": 29.5
         },
         "scenarios": {
           "bull": {
-            "trigger": 1.071237,
+            "trigger": 1.071352,
             "targets": [
               1.07182,
               1.07935,
@@ -580,27 +596,90 @@
             ]
           },
           "bear": {
-            "trigger": 1.069404,
+            "trigger": 1.06573,
             "targets": [
-              1.06573,
               1.06558
             ]
           }
         },
         "volatility": {
-          "adr": 0.006077142857142876,
-          "today_range": 0.0009399999999999409,
-          "used_pct": 15.5,
+          "adr": 0.00611571428571432,
+          "today_range": 0.0014800000000001479,
+          "used_pct": 24.2,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-21 21:31:23.545486+00:00"
+        "timestamp": "2026-12-22 01:20:20.171040+00:00"
+      },
+      {
+        "symbol": "BTCUSD",
+        "name": "Bitcoin",
+        "emoji": "\u20bf",
+        "decimals": 2,
+        "price": 44951.9,
+        "bias": {
+          "label": "BEARISH",
+          "icon": "\ud83d\udc3b",
+          "norm": -0.739,
+          "score": -8.5
+        },
+        "structure": {
+          "h4": "RANGING",
+          "daily": "BEARISH",
+          "weekly": "BEARISH"
+        },
+        "votes": {
+          "weekly": -1,
+          "daily": -1,
+          "ema": -1,
+          "h4": 0,
+          "bos": 0,
+          "position": -1
+        },
+        "levels": {
+          "pdh": 47000.0,
+          "pdl": 44667.0,
+          "pdc": 45186.0,
+          "pwh": 45170.1,
+          "pwl": 44955.1,
+          "pmh": 81200.0,
+          "pml": 55134.0,
+          "week_high": 45026.8,
+          "week_low": 44823.6,
+          "h4_high": 45256.7,
+          "h4_low": 44464.2,
+          "pos_in_week_pct": 0.0
+        },
+        "scenarios": {
+          "bull": {
+            "trigger": 45026.8,
+            "targets": [
+              45170.1,
+              45256.7,
+              47000.0
+            ]
+          },
+          "bear": {
+            "trigger": 44823.6,
+            "targets": [
+              44667.0,
+              44464.2
+            ]
+          }
+        },
+        "volatility": {
+          "adr": 2580.3499999999995,
+          "today_range": 1013.4000000000015,
+          "used_pct": 39.3,
+          "note": "Room left in the daily range for continuation."
+        },
+        "timestamp": "2026-12-22 01:20:19.034014+00:00"
       },
       {
         "symbol": "GBPUSD",
         "name": "GBP/USD",
         "emoji": "\ud83c\uddec\ud83c\udde7",
         "decimals": 5,
-        "price": 1.2771717309951782,
+        "price": 1.27681303024292,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -621,181 +700,49 @@
           "position": -1
         },
         "levels": {
-          "pdh": 1.2817391157150269,
-          "pdl": 1.2766337394714355,
-          "pdc": 1.2792304754257202,
+          "pdh": 1.2802129983901978,
+          "pdl": 1.2759497165679932,
+          "pdc": 1.278347373008728,
           "pwh": 1.292373776435852,
           "pwl": 1.2723132371902466,
           "pmh": 1.35023832321167,
           "pml": 1.3013207912445068,
-          "week_high": 1.2802621126174927,
-          "week_low": 1.2759333848953247,
-          "h4_high": 1.2783145904541016,
-          "h4_low": 1.2768456935882568,
-          "pos_in_week_pct": 24.2
+          "week_high": 1.2802129983901978,
+          "week_low": 1.2759497165679932,
+          "h4_high": 1.2787070274353027,
+          "h4_low": 1.2768945693969727,
+          "pos_in_week_pct": 22.4
         },
         "scenarios": {
           "bull": {
-            "trigger": 1.278315,
+            "trigger": 1.278707,
             "targets": [
-              1.280262,
-              1.281739,
-              1.292374
+              1.280213,
+              1.292374,
+              1.350238
             ]
           },
           "bear": {
-            "trigger": 1.276846,
+            "trigger": 1.27595,
             "targets": [
-              1.276634,
-              1.275933,
               1.272313
             ]
           }
         },
         "volatility": {
-          "adr": 0.006398754460471017,
-          "today_range": 0.004328727722167969,
-          "used_pct": 67.6,
-          "note": "Roughly two-thirds of the average range used."
-        },
-        "timestamp": "2026-12-21 21:31:25.948881+00:00"
-      },
-      {
-        "symbol": "BTCUSD",
-        "name": "Bitcoin",
-        "emoji": "\u20bf",
-        "decimals": 2,
-        "price": 44822.5,
-        "bias": {
-          "label": "BEARISH",
-          "icon": "\ud83d\udc3b",
-          "norm": -0.565,
-          "score": -6.5
-        },
-        "structure": {
-          "h4": "RANGING",
-          "daily": "BEARISH",
-          "weekly": "BEARISH"
-        },
-        "votes": {
-          "weekly": -1,
-          "daily": -1,
-          "ema": -1,
-          "h4": 0,
-          "bos": 0,
-          "position": 1
-        },
-        "levels": {
-          "pdh": 47000.0,
-          "pdl": 44667.0,
-          "pdc": 45186.0,
-          "pwh": 44840.5,
-          "pwl": 44464.2,
-          "pmh": 81200.0,
-          "pml": 55134.0,
-          "week_high": 44959.8,
-          "week_low": 44670.6,
-          "h4_high": 45477.6,
-          "h4_low": 44707.4,
-          "pos_in_week_pct": 95.2
-        },
-        "scenarios": {
-          "bull": {
-            "trigger": 44840.5,
-            "targets": [
-              44959.8,
-              45477.6,
-              47000.0
-            ]
-          },
-          "bear": {
-            "trigger": 44707.4,
-            "targets": [
-              44670.6,
-              44667.0,
-              44464.2
-            ]
-          }
-        },
-        "volatility": {
-          "adr": 2580.3499999999995,
-          "today_range": 1013.4000000000015,
-          "used_pct": 39.3,
+          "adr": 0.006245442799159459,
+          "today_range": 0.001207590103149414,
+          "used_pct": 19.3,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-21 21:31:22.484914+00:00"
-      },
-      {
-        "symbol": "USDJPY",
-        "name": "USD/JPY",
-        "emoji": "\ud83c\uddef\ud83c\uddf5",
-        "decimals": 3,
-        "price": 161.6840057373047,
-        "bias": {
-          "label": "BULLISH",
-          "icon": "\ud83d\udc02",
-          "norm": 0.522,
-          "score": 6.0
-        },
-        "structure": {
-          "h4": "BULLISH",
-          "daily": "BULLISH",
-          "weekly": "RANGING"
-        },
-        "votes": {
-          "weekly": 0,
-          "daily": 1,
-          "ema": 1,
-          "h4": 1,
-          "bos": 0,
-          "position": 0
-        },
-        "levels": {
-          "pdh": 161.76600646972656,
-          "pdl": 160.78199768066406,
-          "pdc": 161.49600219726562,
-          "pwh": 162.19000244140625,
-          "pwl": 160.78199768066406,
-          "pmh": 160.17599487304688,
-          "pml": 157.41900634765625,
-          "week_high": 161.9340057373047,
-          "week_low": 161.41000366210938,
-          "h4_high": 161.74899291992188,
-          "h4_low": 161.60800170898438,
-          "pos_in_week_pct": 64.1
-        },
-        "scenarios": {
-          "bull": {
-            "trigger": 161.748993,
-            "targets": [
-              161.766006,
-              161.934006,
-              162.190002
-            ]
-          },
-          "bear": {
-            "trigger": 161.608002,
-            "targets": [
-              161.410004,
-              160.781998,
-              157.419006
-            ]
-          }
-        },
-        "volatility": {
-          "adr": 0.7330736432756696,
-          "today_range": 0.5240020751953125,
-          "used_pct": 71.5,
-          "note": "Roughly two-thirds of the average range used."
-        },
-        "timestamp": "2026-12-21 21:31:25.108894+00:00"
+        "timestamp": "2026-12-22 01:20:21.788266+00:00"
       },
       {
         "symbol": "NAS100",
         "name": "Nasdaq 100",
         "emoji": "\ud83d\udcbb",
         "decimals": 2,
-        "price": 28183.75,
+        "price": 28097.25,
         "bias": {
           "label": "MILDLY BULLISH",
           "icon": "\ud83d\udc02",
@@ -819,50 +766,114 @@
           "pdh": 27375.0,
           "pdl": 27092.75,
           "pdc": 27370.6796875,
-          "pwh": 27436.5,
-          "pwl": 25550.0,
+          "pwh": 27120.0,
+          "pwl": 25638.25,
           "pmh": 28969.0,
           "pml": 24976.5,
-          "week_high": 28342.25,
-          "week_low": 27973.25,
-          "h4_high": 28159.0,
-          "h4_low": 28002.25,
+          "week_high": 27436.5,
+          "week_low": 25550.0,
+          "h4_high": 28278.0,
+          "h4_low": 28088.75,
           "pos_in_week_pct": 100.0
         },
         "scenarios": {
           "bull": {
-            "trigger": 28342.25,
+            "trigger": 28278.0,
             "targets": [
               28969.0
             ]
           },
           "bear": {
-            "trigger": 28002.25,
+            "trigger": 28088.75,
             "targets": [
-              27973.25,
               27092.75,
+              25638.25,
               25550.0
             ]
           }
         },
         "volatility": {
-          "adr": 716.9642857142857,
-          "today_range": 369.0,
-          "used_pct": 51.5,
+          "adr": 703.8928571428571,
+          "today_range": 186.0,
+          "used_pct": 26.4,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-21 21:31:24.351487+00:00"
+        "timestamp": "2026-12-22 01:20:20.715688+00:00"
+      },
+      {
+        "symbol": "USDJPY",
+        "name": "USD/JPY",
+        "emoji": "\ud83c\uddef\ud83c\uddf5",
+        "decimals": 3,
+        "price": 161.68299865722656,
+        "bias": {
+          "label": "MILDLY BULLISH",
+          "icon": "\ud83d\udc02",
+          "norm": 0.391,
+          "score": 4.5
+        },
+        "structure": {
+          "h4": "RANGING",
+          "daily": "BULLISH",
+          "weekly": "RANGING"
+        },
+        "votes": {
+          "weekly": 0,
+          "daily": 1,
+          "ema": 1,
+          "h4": 0,
+          "bos": 0,
+          "position": 0
+        },
+        "levels": {
+          "pdh": 161.91900634765625,
+          "pdl": 161.45700073242188,
+          "pdc": 161.6909942626953,
+          "pwh": 162.19000244140625,
+          "pwl": 160.78199768066406,
+          "pmh": 160.17599487304688,
+          "pml": 157.41900634765625,
+          "week_high": 161.91900634765625,
+          "week_low": 161.45700073242188,
+          "h4_high": 161.7729949951172,
+          "h4_low": 161.56399536132812,
+          "pos_in_week_pct": 64.0
+        },
+        "scenarios": {
+          "bull": {
+            "trigger": 161.772995,
+            "targets": [
+              161.919006,
+              162.190002
+            ]
+          },
+          "bear": {
+            "trigger": 161.563995,
+            "targets": [
+              161.457001,
+              160.781998,
+              157.419006
+            ]
+          }
+        },
+        "volatility": {
+          "adr": 0.6739305768694196,
+          "today_range": 0.1699981689453125,
+          "used_pct": 25.2,
+          "note": "Room left in the daily range for continuation."
+        },
+        "timestamp": "2026-12-22 01:20:21.240955+00:00"
       }
     ],
-    "updated_at": "2026-12-21 21:31:25.949380+00:00"
+    "updated_at": "2026-12-22 01:20:21.788621+00:00"
   },
   "outlook_accuracy": {
     "window_days": 7,
-    "days": 14,
+    "days": 15,
     "total": 27,
-    "correct": 16,
+    "correct": 17,
     "neutral": 0,
-    "accuracy_pct": 59.3,
+    "accuracy_pct": 63.0,
     "per_symbol": {
       "BTCUSD": {
         "correct": 3,
@@ -890,12 +901,12 @@
         "pct": 50.0
       },
       "XAUUSD": {
-        "correct": 3,
+        "correct": 4,
         "total": 5,
-        "pct": 60.0
+        "pct": 80.0
       }
     },
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "building": false
   },
   "news": {
