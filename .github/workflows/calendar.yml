@@ -5,11 +5,18 @@ name: Economic calendar (website)
 # no Telegram, and the news agent's alert state is not touched. Commits only
 # when the calendar changed. Hourly, every day (the feed rolls to the new week
 # on Sunday); the source rate-limits frequent polling, so hourly is the cadence.
+# Actual results come from FRED every 10 minutes through US release hours.
 
 on:
   schedule:
-    - cron: '20 * * * *'
+    - cron: '20 * * * *'            # full refresh: the week's events (ForexFactory) + actuals
+    - cron: '*/10 12-20 * * 1-5'    # US release hours: actuals only, from FRED (no ForexFactory call)
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "'' full refresh, 'actuals' FRED only, 'check' list the FRED series"
+        default: ""
+
 
 permissions:
   contents: write
@@ -33,6 +40,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Refresh the calendar
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+          CALENDAR_MODE: ${{ github.event.schedule == '*/10 12-20 * * 1-5' && 'actuals' || inputs.mode }}
         run: python main.py --layer calendar
 
       - name: Commit if it changed
