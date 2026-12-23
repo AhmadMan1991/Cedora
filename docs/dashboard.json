@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 17:28:40.999880+00:00",
+  "updated_at": "2026-12-23 22:50:31.144368+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -13,16 +13,16 @@
           "Structure: lower-highs & lower-lows"
         ],
         "cot": {
-          "net": 168557,
-          "change": 844,
-          "cot_index": 19,
+          "net": 169813,
+          "change": 1256,
+          "cot_index": 20,
           "signal": "BULLISH",
-          "date": "2026-12-16",
+          "date": "2026-12-21",
           "source": "CFTC (official)"
         },
         "dollar_bias": "USD_STRONG"
       },
-      "timestamp": "2026-12-23 17:12:13.065388+00:00",
+      "timestamp": "2026-12-23 22:50:25.230825+00:00",
       "chart": null
     }
   ],
@@ -130,11 +130,11 @@
   "cot": {
     "data": {
       "XAUUSD": {
-        "net": 168557,
-        "change": 844,
-        "cot_index": 19,
+        "net": 169813,
+        "change": 1256,
+        "cot_index": 20,
         "signal": "BULLISH",
-        "date": "2026-12-16",
+        "date": "2026-12-21",
         "source": "CFTC (official)"
       },
       "BTCUSD": null,
@@ -143,8 +143,8 @@
       "USDJPY": null,
       "GBPUSD": null
     },
-    "summary": "1/6 markets reporting. 1 bullish, 0 bearish, 0 neutral. Most extreme: XAUUSD at 19/100 (crowded short).",
-    "timestamp": "2026-12-23 17:12:09.249949+00:00"
+    "summary": "1/6 markets reporting. 1 bullish, 0 bearish, 0 neutral. Most extreme: XAUUSD at 20/100 (crowded short).",
+    "timestamp": "2026-12-23 22:50:22.606304+00:00"
   },
   "cot_history": [
     {
@@ -403,11 +403,11 @@
       "date": "2026-12-23",
       "data": {
         "XAUUSD": {
-          "net": 168557,
-          "change": 844,
-          "cot_index": 19,
+          "net": 169813,
+          "change": 1256,
+          "cot_index": 20,
           "signal": "BULLISH",
-          "date": "2026-12-16",
+          "date": "2026-12-21",
           "source": "CFTC (official)"
         },
         "BTCUSD": null,
@@ -420,18 +420,19 @@
   ],
   "scenarios": {
     "1H": {
-      "bias": "BEARISH",
+      "bias": "RANGING",
       "reasons": [
-        "EMA stack bearish (20<50<200)"
+        "EMA stack bearish (20<50<200)",
+        "Structure: higher-highs & higher-lows"
       ],
       "timeframe": "1H",
-      "price": 3595.17,
+      "price": 3620.82,
       "support": 3567.61,
-      "resistance": 3627.64,
+      "resistance": 3626.34,
       "external_high": 3749.85,
       "external_low": 3567.61,
-      "bos": null,
-      "updated_at": "2026-12-23 17:12:13.978102+00:00",
+      "bos": "BULLISH",
+      "updated_at": "2026-12-23 22:50:25.832534+00:00",
       "chart": "charts/scenario_1H.png"
     },
     "4H": {
@@ -441,13 +442,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "4H",
-      "price": 3595.17,
+      "price": 3620.82,
       "support": 3567.61,
       "resistance": 3719.88,
       "external_high": 4149.01,
       "external_low": 3426.48,
-      "bos": "BEARISH",
-      "updated_at": "2026-12-23 17:12:14.476110+00:00",
+      "bos": null,
+      "updated_at": "2026-12-23 22:50:26.288500+00:00",
       "chart": "charts/scenario_4H.png"
     },
     "Daily": {
@@ -456,13 +457,13 @@
         "EMA stack bearish (20<50<200)"
       ],
       "timeframe": "Daily",
-      "price": 3595.17,
+      "price": 3620.82,
       "support": 3426.73,
       "resistance": 4148.95,
       "external_high": 5595.46,
       "external_low": 3426.73,
       "bos": null,
-      "updated_at": "2026-12-23 17:12:14.943635+00:00",
+      "updated_at": "2026-12-23 22:50:26.705879+00:00",
       "chart": "charts/scenario_Daily.png"
     },
     "Weekly": {
@@ -471,13 +472,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "Weekly",
-      "price": 3595.17,
+      "price": 3620.93,
       "support": 3426.73,
       "resistance": 4889.7,
       "external_high": 5595.46,
       "external_low": 1810.46,
       "bos": "BEARISH",
-      "updated_at": "2026-12-23 17:12:15.445341+00:00",
+      "updated_at": "2026-12-23 22:50:27.155108+00:00",
       "chart": "charts/scenario_Weekly.png"
     }
   },
@@ -488,7 +489,7 @@
         "name": "Gold",
         "emoji": "\ud83e\udd47",
         "decimals": 2,
-        "price": 3595.17087,
+        "price": 3620.82222,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -509,50 +510,50 @@
           "position": -1
         },
         "levels": {
-          "pdh": 3630.02759,
-          "pdl": 3567.60532,
-          "pdc": 3596.24728,
+          "pdh": 3612.71676,
+          "pdl": 3568.75201,
+          "pdc": 3610.49355,
           "pwh": 3747.73999,
           "pwl": 3613.8918,
           "pmh": 4148.9502,
           "pml": 3426.72998,
           "week_high": 3687.85957,
           "week_low": 3567.60532,
-          "h4_high": 3607.63375,
-          "h4_low": 3568.75201,
-          "pos_in_week_pct": 0.0
+          "h4_high": 3612.71676,
+          "h4_low": 3575.90308,
+          "pos_in_week_pct": 5.2
         },
         "scenarios": {
           "bull": {
-            "trigger": 3607.63375,
+            "trigger": 3687.85957,
             "targets": [
-              3630.02759,
-              3687.85957,
-              3747.73999
+              3747.73999,
+              4148.9502
             ]
           },
           "bear": {
-            "trigger": 3568.75201,
+            "trigger": 3613.8918,
             "targets": [
-              3567.60532,
-              3426.72998
+              3575.90308,
+              3568.75201,
+              3567.60532
             ]
           }
         },
         "volatility": {
-          "adr": 77.32452214285715,
-          "today_range": 43.83423999999968,
-          "used_pct": 56.7,
+          "adr": 75.20353428571427,
+          "today_range": 16.785769999999957,
+          "used_pct": 22.3,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-23 17:12:15.813171+00:00"
+        "timestamp": "2026-12-23 22:50:27.484185+00:00"
       },
       {
         "symbol": "EURUSD",
         "name": "Euro",
         "emoji": "\ud83c\uddea\ud83c\uddfa",
         "decimals": 5,
-        "price": 1.0675777196884155,
+        "price": 1.0679197311401367,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -573,51 +574,51 @@
           "position": -1
         },
         "levels": {
-          "pdh": 1.07191,
-          "pdl": 1.06741,
-          "pdc": 1.07056,
+          "pdh": 1.07386,
+          "pdl": 1.06632,
+          "pdc": 1.06729,
           "pwh": 1.07935,
           "pwl": 1.06573,
           "pmh": 1.12734,
           "pml": 1.08643,
           "week_high": 1.07386,
           "week_low": 1.06558,
-          "h4_high": 1.0686043500900269,
-          "h4_low": 1.0666667222976685,
-          "pos_in_week_pct": 13.6
+          "h4_high": 1.0681477785110474,
+          "h4_low": 1.067121982574463,
+          "pos_in_week_pct": 16.1
         },
         "scenarios": {
           "bull": {
-            "trigger": 1.068604,
+            "trigger": 1.068148,
             "targets": [
-              1.07191,
               1.07386,
-              1.07935
+              1.07935,
+              1.12734
             ]
           },
           "bear": {
-            "trigger": 1.06741,
+            "trigger": 1.067122,
             "targets": [
-              1.066667,
+              1.06632,
               1.06573,
               1.06558
             ]
           }
         },
         "volatility": {
-          "adr": 0.006314285714285732,
-          "today_range": 0.007540000000000102,
-          "used_pct": 119.4,
-          "note": "Range largely spent \u2014 fading extensions is higher-probability."
+          "adr": 0.005592857142857177,
+          "today_range": 0.0036000000000000476,
+          "used_pct": 64.4,
+          "note": "Roughly two-thirds of the average range used."
         },
-        "timestamp": "2026-12-23 17:12:17.367095+00:00"
+        "timestamp": "2026-12-23 22:50:29.024196+00:00"
       },
       {
         "symbol": "USDJPY",
         "name": "USD/JPY",
         "emoji": "\ud83c\uddef\ud83c\uddf5",
         "decimals": 3,
-        "price": 161.8719940185547,
+        "price": 161.76400756835938,
         "bias": {
           "label": "BULLISH",
           "icon": "\ud83d\udc02",
@@ -647,20 +648,20 @@
           "pml": 157.41900634765625,
           "week_high": 161.94900512695312,
           "week_low": 161.38299560546875,
-          "h4_high": 161.93099975585938,
-          "h4_low": 161.73800659179688,
-          "pos_in_week_pct": 77.4
+          "h4_high": 161.94900512695312,
+          "h4_low": 161.56700134277344,
+          "pos_in_week_pct": 69.7
         },
         "scenarios": {
           "bull": {
-            "trigger": 161.931,
+            "trigger": 161.794006,
             "targets": [
               161.949005,
               162.190002
             ]
           },
           "bear": {
-            "trigger": 161.738007,
+            "trigger": 161.567001,
             "targets": [
               161.382996,
               160.781998,
@@ -674,14 +675,14 @@
           "used_pct": 67.5,
           "note": "Roughly two-thirds of the average range used."
         },
-        "timestamp": "2026-12-23 17:12:18.449533+00:00"
+        "timestamp": "2026-12-23 22:50:30.518276+00:00"
       },
       {
         "symbol": "GBPUSD",
         "name": "GBP/USD",
         "emoji": "\ud83c\uddec\ud83c\udde7",
         "decimals": 5,
-        "price": 1.2744698524475098,
+        "price": 1.2756729125976562,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -711,15 +712,14 @@
           "pml": 1.3013207912445068,
           "week_high": 1.28109872341156,
           "week_low": 1.2730258703231812,
-          "h4_high": 1.2764382362365723,
-          "h4_low": 1.2730258703231812,
-          "pos_in_week_pct": 10.8
+          "h4_high": 1.2753312587738037,
+          "h4_low": 1.2736905813217163,
+          "pos_in_week_pct": 16.7
         },
         "scenarios": {
           "bull": {
-            "trigger": 1.276438,
+            "trigger": 1.281099,
             "targets": [
-              1.281099,
               1.292374,
               1.350238
             ]
@@ -727,6 +727,7 @@
           "bear": {
             "trigger": 1.274421,
             "targets": [
+              1.273691,
               1.273026,
               1.272313
             ]
@@ -738,14 +739,14 @@
           "used_pct": 101.9,
           "note": "Range largely spent \u2014 fading extensions is higher-probability."
         },
-        "timestamp": "2026-12-23 17:12:19.104503+00:00"
+        "timestamp": "2026-12-23 22:50:31.139615+00:00"
       },
       {
         "symbol": "NAS100",
         "name": "Nasdaq 100",
         "emoji": "\ud83d\udcbb",
         "decimals": 2,
-        "price": 27932.75,
+        "price": 28198.5,
         "bias": {
           "label": "MILDLY BULLISH",
           "icon": "\ud83d\udc02",
@@ -775,21 +776,20 @@
           "pml": 24976.5,
           "week_high": 28342.25,
           "week_low": 27577.75,
-          "h4_high": 28004.5,
-          "h4_low": 27701.0,
+          "h4_high": 28063.25,
+          "h4_low": 27883.25,
           "pos_in_week_pct": 100.0
         },
         "scenarios": {
           "bull": {
-            "trigger": 28004.5,
+            "trigger": 28278.0,
             "targets": [
-              28278.0,
               28342.25,
               28969.0
             ]
           },
           "bear": {
-            "trigger": 27701.0,
+            "trigger": 27883.25,
             "targets": [
               27577.75,
               25550.0,
@@ -798,24 +798,24 @@
           }
         },
         "volatility": {
-          "adr": 718.4285714285714,
-          "today_range": 419.5,
-          "used_pct": 58.4,
-          "note": "Room left in the daily range for continuation."
+          "adr": 732.4642857142857,
+          "today_range": 616.0,
+          "used_pct": 84.1,
+          "note": "Roughly two-thirds of the average range used."
         },
-        "timestamp": "2026-12-23 17:12:17.902689+00:00"
+        "timestamp": "2026-12-23 22:50:29.687225+00:00"
       },
       {
         "symbol": "BTCUSD",
         "name": "Bitcoin",
         "emoji": "\u20bf",
         "decimals": 2,
-        "price": 46876.9,
+        "price": 46980.0,
         "bias": {
           "label": "NEUTRAL / RANGE",
           "icon": "\u2696\ufe0f",
-          "norm": 0.087,
-          "score": 1.0
+          "norm": 0.0,
+          "score": 0.0
         },
         "structure": {
           "h4": "BULLISH",
@@ -828,58 +828,58 @@
           "ema": -1,
           "h4": 1,
           "bos": 0,
-          "position": 1
+          "position": 0
         },
         "levels": {
           "pdh": 49599.9,
           "pdl": 44950.5,
           "pdc": 46674.5,
-          "pwh": 46949.9,
-          "pwl": 46639.1,
+          "pwh": 47196.7,
+          "pwl": 46839.7,
           "pmh": 81200.0,
           "pml": 55134.0,
-          "week_high": 46906.9,
-          "week_low": 46735.1,
-          "h4_high": 47417.4,
-          "h4_low": 46124.2,
-          "pos_in_week_pct": 76.5
+          "week_high": 47280.0,
+          "week_low": 46957.1,
+          "h4_high": 47164.1,
+          "h4_low": 46639.1,
+          "pos_in_week_pct": 39.3
         },
         "scenarios": {
           "bull": {
-            "trigger": 46906.9,
+            "trigger": 47164.1,
             "targets": [
-              46949.9,
-              47417.4,
+              47196.7,
+              47280.0,
               49599.9
             ]
           },
           "bear": {
-            "trigger": 46735.1,
+            "trigger": 46957.1,
             "targets": [
+              46839.7,
               46639.1,
-              46124.2,
               44950.5
             ]
           }
         },
         "volatility": {
-          "adr": 2352.6071428571436,
-          "today_range": 310.8000000000029,
-          "used_pct": 13.2,
+          "adr": 2382.4000000000005,
+          "today_range": 727.9000000000015,
+          "used_pct": 30.6,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-23 17:12:16.495781+00:00"
+        "timestamp": "2026-12-23 22:50:28.209131+00:00"
       }
     ],
-    "updated_at": "2026-12-23 17:12:19.104936+00:00"
+    "updated_at": "2026-12-23 22:50:31.140097+00:00"
   },
   "outlook_accuracy": {
     "window_days": 7,
     "days": 16,
     "total": 32,
-    "correct": 20,
+    "correct": 19,
     "neutral": 1,
-    "accuracy_pct": 62.5,
+    "accuracy_pct": 59.4,
     "per_symbol": {
       "BTCUSD": {
         "correct": 3,
@@ -907,9 +907,9 @@
         "pct": 60.0
       },
       "XAUUSD": {
-        "correct": 5,
+        "correct": 4,
         "total": 6,
-        "pct": 83.3
+        "pct": 66.7
       }
     },
     "as_of": "2026-12-23",
@@ -971,50 +971,50 @@
         "market": "GOLD - COMMODITY EXCHANGE INC.",
         "name": "GOLD",
         "code": "088691",
-        "report_date": "2026-12-16",
-        "oi": 365321,
-        "oi_chg": 501,
-        "traders_total": 256,
+        "report_date": "2026-12-21",
+        "oi": 370718,
+        "oi_chg": 5397,
+        "traders_total": 257,
         "noncomm": {
-          "long": 217323,
-          "short": 48766,
-          "spread": 55748,
-          "long_chg": 522,
-          "short_chg": -322,
-          "pct_long": 59.5,
-          "pct_short": 13.3,
-          "t_long": 127,
-          "t_short": 69,
-          "t_spread": 67,
-          "net": 168557,
-          "net_chg": 844
+          "long": 219516,
+          "short": 49703,
+          "spread": 55371,
+          "long_chg": 2193,
+          "short_chg": 937,
+          "pct_long": 59.2,
+          "pct_short": 13.4,
+          "t_long": 131,
+          "t_short": 67,
+          "t_spread": 69,
+          "net": 169813,
+          "net_chg": 1256
         },
         "comm": {
-          "long": 50879,
-          "short": 241254,
+          "long": 53675,
+          "short": 245872,
           "spread": 0,
-          "long_chg": 967,
-          "short_chg": 1949,
-          "pct_long": 13.9,
-          "pct_short": 66.0,
+          "long_chg": 2796,
+          "short_chg": 4618,
+          "pct_long": 14.5,
+          "pct_short": 66.3,
           "t_long": 47,
-          "t_short": 42,
-          "net": -190375,
-          "net_chg": -982
+          "t_short": 39,
+          "net": -192197,
+          "net_chg": -1822
         },
         "nonrept": {
-          "long": 41371,
-          "short": 19553,
+          "long": 42156,
+          "short": 19772,
           "spread": 0,
-          "long_chg": -380,
-          "short_chg": -518,
-          "pct_long": 11.3,
-          "pct_short": 5.4,
-          "net": 21818,
-          "net_chg": 138
+          "long_chg": 785,
+          "short_chg": 219,
+          "pct_long": 11.4,
+          "pct_short": 5.3,
+          "net": 22384,
+          "net_chg": 566
         },
-        "tot_rept_long": 323950,
-        "tot_rept_short": 345768,
+        "tot_rept_long": 328562,
+        "tot_rept_short": 350946,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       },
       "BTCUSD": {
@@ -1022,50 +1022,50 @@
         "market": "BITCOIN - CHICAGO MERCANTILE EXCHANGE",
         "name": "BITCOIN",
         "code": "133741",
-        "report_date": "2026-12-16",
-        "oi": 20669,
-        "oi_chg": 1738,
-        "traders_total": 121,
+        "report_date": "2026-12-21",
+        "oi": 17633,
+        "oi_chg": -3036,
+        "traders_total": 115,
         "noncomm": {
-          "long": 13552,
-          "short": 14627,
-          "spread": 3963,
-          "long_chg": 286,
-          "short_chg": 1597,
-          "pct_long": 65.6,
-          "pct_short": 70.8,
-          "t_long": 48,
-          "t_short": 65,
-          "t_spread": 28,
-          "net": -1075,
-          "net_chg": -1311
+          "long": 13583,
+          "short": 12844,
+          "spread": 2628,
+          "long_chg": 31,
+          "short_chg": -1783,
+          "pct_long": 77.0,
+          "pct_short": 72.8,
+          "t_long": 43,
+          "t_short": 64,
+          "t_spread": 30,
+          "net": 739,
+          "net_chg": 1814
         },
         "comm": {
-          "long": 2163,
-          "short": 853,
+          "long": 409,
+          "short": 1050,
           "spread": 0,
-          "long_chg": 1118,
-          "short_chg": -133,
-          "pct_long": 10.5,
-          "pct_short": 4.1,
-          "t_long": 2,
+          "long_chg": -1754,
+          "short_chg": 197,
+          "pct_long": 2.3,
+          "pct_short": 6.0,
+          "t_long": 3,
           "t_short": 6,
-          "net": 1310,
-          "net_chg": 1251
+          "net": -641,
+          "net_chg": -1951
         },
         "nonrept": {
-          "long": 991,
-          "short": 1226,
+          "long": 1013,
+          "short": 1111,
           "spread": 0,
-          "long_chg": 185,
-          "short_chg": 125,
-          "pct_long": 4.8,
-          "pct_short": 5.9,
-          "net": -235,
-          "net_chg": 60
+          "long_chg": 22,
+          "short_chg": -115,
+          "pct_long": 5.7,
+          "pct_short": 6.3,
+          "net": -98,
+          "net_chg": 137
         },
-        "tot_rept_long": 19678,
-        "tot_rept_short": 19443,
+        "tot_rept_long": 16620,
+        "tot_rept_short": 16522,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       },
       "EURUSD": {
@@ -1073,50 +1073,50 @@
         "market": "EURO FX - CHICAGO MERCANTILE EXCHANGE",
         "name": "EURO FX",
         "code": "099741",
-        "report_date": "2026-12-16",
-        "oi": 846693,
-        "oi_chg": -162302,
-        "traders_total": 324,
+        "report_date": "2026-12-21",
+        "oi": 849851,
+        "oi_chg": 3158,
+        "traders_total": 326,
         "noncomm": {
-          "long": 219041,
-          "short": 299335,
-          "spread": 41381,
-          "long_chg": -10355,
-          "short_chg": -5816,
-          "pct_long": 25.9,
-          "pct_short": 35.4,
-          "t_long": 70,
-          "t_short": 66,
-          "t_spread": 28,
-          "net": -80294,
-          "net_chg": -4539
+          "long": 219442,
+          "short": 302521,
+          "spread": 38659,
+          "long_chg": 401,
+          "short_chg": 3186,
+          "pct_long": 25.8,
+          "pct_short": 35.6,
+          "t_long": 67,
+          "t_short": 70,
+          "t_spread": 32,
+          "net": -83079,
+          "net_chg": -2785
         },
         "comm": {
-          "long": 496804,
-          "short": 454342,
+          "long": 501656,
+          "short": 459310,
           "spread": 0,
-          "long_chg": -149490,
-          "short_chg": -149782,
-          "pct_long": 58.7,
-          "pct_short": 53.7,
+          "long_chg": 4852,
+          "short_chg": 4968,
+          "pct_long": 59.0,
+          "pct_short": 54.0,
           "t_long": 141,
           "t_short": 100,
-          "net": 42462,
-          "net_chg": 292
+          "net": 42346,
+          "net_chg": -116
         },
         "nonrept": {
-          "long": 89467,
-          "short": 51635,
+          "long": 90094,
+          "short": 49361,
           "spread": 0,
-          "long_chg": 935,
-          "short_chg": -3312,
+          "long_chg": 627,
+          "short_chg": -2274,
           "pct_long": 10.6,
-          "pct_short": 6.1,
-          "net": 37832,
-          "net_chg": 4247
+          "pct_short": 5.8,
+          "net": 40733,
+          "net_chg": 2901
         },
-        "tot_rept_long": 757226,
-        "tot_rept_short": 795058,
+        "tot_rept_long": 759757,
+        "tot_rept_short": 800490,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       },
       "NAS100": {
@@ -1124,50 +1124,50 @@
         "market": "NASDAQ MINI - CHICAGO MERCANTILE EXCHANGE",
         "name": "NASDAQ MINI",
         "code": "209742",
-        "report_date": "2026-12-16",
-        "oi": 327560,
-        "oi_chg": 21744,
-        "traders_total": 317,
+        "report_date": "2026-12-21",
+        "oi": 259330,
+        "oi_chg": -68230,
+        "traders_total": 293,
         "noncomm": {
-          "long": 77702,
-          "short": 55359,
-          "spread": 15472,
-          "long_chg": 5048,
-          "short_chg": 136,
-          "pct_long": 23.7,
-          "pct_short": 16.9,
+          "long": 76870,
+          "short": 35661,
+          "spread": 8953,
+          "long_chg": -832,
+          "short_chg": -19698,
+          "pct_long": 29.6,
+          "pct_short": 13.8,
           "t_long": 72,
-          "t_short": 57,
-          "t_spread": 40,
-          "net": 22343,
-          "net_chg": 4912
+          "t_short": 42,
+          "t_spread": 25,
+          "net": 41209,
+          "net_chg": 18866
         },
         "comm": {
-          "long": 183545,
-          "short": 227211,
+          "long": 136056,
+          "short": 185925,
           "spread": 0,
-          "long_chg": 10255,
-          "short_chg": 18122,
-          "pct_long": 56.0,
-          "pct_short": 69.4,
-          "t_long": 143,
-          "t_short": 103,
-          "net": -43666,
-          "net_chg": -7867
+          "long_chg": -47489,
+          "short_chg": -41286,
+          "pct_long": 52.5,
+          "pct_short": 71.7,
+          "t_long": 126,
+          "t_short": 90,
+          "net": -49869,
+          "net_chg": -6203
         },
         "nonrept": {
-          "long": 50841,
-          "short": 29518,
+          "long": 37451,
+          "short": 28791,
           "spread": 0,
-          "long_chg": -355,
-          "short_chg": -3310,
-          "pct_long": 15.5,
-          "pct_short": 9.0,
-          "net": 21323,
-          "net_chg": 2955
+          "long_chg": -13390,
+          "short_chg": -727,
+          "pct_long": 14.4,
+          "pct_short": 11.1,
+          "net": 8660,
+          "net_chg": -12663
         },
-        "tot_rept_long": 276719,
-        "tot_rept_short": 298042,
+        "tot_rept_long": 221879,
+        "tot_rept_short": 230539,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       },
       "USDJPY": {
@@ -1175,50 +1175,50 @@
         "market": "JAPANESE YEN - CHICAGO MERCANTILE EXCHANGE",
         "name": "JAPANESE YEN",
         "code": "097741",
-        "report_date": "2026-12-16",
-        "oi": 373225,
-        "oi_chg": -98139,
-        "traders_total": 165,
+        "report_date": "2026-12-21",
+        "oi": 371632,
+        "oi_chg": -1593,
+        "traders_total": 161,
         "noncomm": {
-          "long": 157309,
-          "short": 152485,
-          "spread": 15068,
-          "long_chg": -5093,
-          "short_chg": 4861,
-          "pct_long": 42.1,
-          "pct_short": 40.9,
-          "t_long": 36,
-          "t_short": 52,
-          "t_spread": 14,
-          "net": 4824,
-          "net_chg": -9954
+          "long": 162988,
+          "short": 145476,
+          "spread": 12132,
+          "long_chg": 5679,
+          "short_chg": -7009,
+          "pct_long": 43.9,
+          "pct_short": 39.1,
+          "t_long": 39,
+          "t_short": 46,
+          "t_spread": 15,
+          "net": 17512,
+          "net_chg": 12688
         },
         "comm": {
-          "long": 168540,
-          "short": 164173,
+          "long": 163849,
+          "short": 172541,
           "spread": 0,
-          "long_chg": -89725,
-          "short_chg": -99663,
-          "pct_long": 45.2,
-          "pct_short": 44.0,
-          "t_long": 48,
+          "long_chg": -4691,
+          "short_chg": 8368,
+          "pct_long": 44.1,
+          "pct_short": 46.4,
+          "t_long": 46,
           "t_short": 46,
-          "net": 4367,
-          "net_chg": 9938
+          "net": -8692,
+          "net_chg": -13059
         },
         "nonrept": {
-          "long": 32308,
-          "short": 41499,
+          "long": 32663,
+          "short": 41483,
           "spread": 0,
-          "long_chg": -1283,
-          "short_chg": -1299,
-          "pct_long": 8.7,
-          "pct_short": 11.1,
-          "net": -9191,
-          "net_chg": 16
+          "long_chg": 355,
+          "short_chg": -16,
+          "pct_long": 8.8,
+          "pct_short": 11.2,
+          "net": -8820,
+          "net_chg": 371
         },
-        "tot_rept_long": 340917,
-        "tot_rept_short": 331726,
+        "tot_rept_long": 338969,
+        "tot_rept_short": 330149,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       },
       "GBPUSD": {
@@ -1226,50 +1226,50 @@
         "market": "BRITISH POUND - CHICAGO MERCANTILE EXCHANGE",
         "name": "BRITISH POUND",
         "code": "096742",
-        "report_date": "2026-12-16",
-        "oi": 247536,
-        "oi_chg": -102380,
-        "traders_total": 125,
+        "report_date": "2026-12-21",
+        "oi": 253724,
+        "oi_chg": 6188,
+        "traders_total": 128,
         "noncomm": {
-          "long": 94399,
-          "short": 104504,
-          "spread": 3098,
-          "long_chg": -309,
-          "short_chg": -3584,
-          "pct_long": 38.1,
-          "pct_short": 42.2,
+          "long": 92699,
+          "short": 113637,
+          "spread": 4827,
+          "long_chg": -1700,
+          "short_chg": 9133,
+          "pct_long": 36.5,
+          "pct_short": 44.8,
           "t_long": 18,
-          "t_short": 47,
-          "t_spread": 12,
-          "net": -10105,
-          "net_chg": 3275
+          "t_short": 53,
+          "t_spread": 14,
+          "net": -20938,
+          "net_chg": -10833
         },
         "comm": {
-          "long": 127814,
-          "short": 100654,
+          "long": 134827,
+          "short": 99064,
           "spread": 0,
-          "long_chg": -97325,
-          "short_chg": -94402,
-          "pct_long": 51.6,
-          "pct_short": 40.7,
-          "t_long": 23,
-          "t_short": 45,
-          "net": 27160,
-          "net_chg": -2923
+          "long_chg": 7013,
+          "short_chg": -1590,
+          "pct_long": 53.1,
+          "pct_short": 39.0,
+          "t_long": 21,
+          "t_short": 42,
+          "net": 35763,
+          "net_chg": 8603
         },
         "nonrept": {
-          "long": 22225,
-          "short": 39280,
+          "long": 21371,
+          "short": 36196,
           "spread": 0,
-          "long_chg": -749,
-          "short_chg": -397,
-          "pct_long": 9.0,
-          "pct_short": 15.9,
-          "net": -17055,
-          "net_chg": -352
+          "long_chg": -854,
+          "short_chg": -3084,
+          "pct_long": 8.4,
+          "pct_short": 14.3,
+          "net": -14825,
+          "net_chg": 2230
         },
-        "tot_rept_long": 225311,
-        "tot_rept_short": 208256,
+        "tot_rept_long": 232353,
+        "tot_rept_short": 217528,
         "source": "CFTC \u00b7 Legacy, Futures Only"
       }
     }
