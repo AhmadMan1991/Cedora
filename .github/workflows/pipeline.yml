@@ -39,11 +39,11 @@ jobs:
           h=$((10#$(TZ=Europe/Amsterdam date +%H)))
           echo "Amsterdam local hour: $h"
           dow=$(TZ=Europe/Amsterdam date +%u)   # 7 = Sunday: market reopening, stay quiet
-          if [ "$dow" -ne 7 ] && [ "$h" -ge 7 ] && [ $((h % 4)) -eq 3 ]; then
-            echo "4-hour slot (07/11/15/19/23): Telegram on."
+          if [ "$dow" -ne 7 ] && [ "$h" -ge 7 ] && [ "$h" -le 23 ]; then
+            echo "Active hours: Telegram on (main.py posts once per 4-hour slot, delay-proof)."
             echo "quiet=0" >> "$GITHUB_OUTPUT"
           else
-            echo "Between slots: dashboard refresh only, no Telegram."
+            echo "Off hours (00-06 / Sunday): dashboard refresh only, no Telegram."
             echo "quiet=1" >> "$GITHUB_OUTPUT"
           fi
 

@@ -64,20 +64,22 @@ def format_outlook(o: dict) -> str:
 
 
 def send_outlook(outlooks: list[dict], accuracy: dict | None = None):
-    """Post the full multi-symbol outlook as one daily Telegram message.
-    Prepends a rolling outlook-accuracy line when history is available."""
+    """Post the outlook as ONE separate Telegram message per symbol (not one
+    combined report). The rolling accuracy line rides on the first message only."""
     if not outlooks:
         return
-    header = "🛰️ <b>CEDORA RADAR</b> · Market Outlook — 4H / Daily / Weekly"
+    acc_line = ""
     if accuracy:
         pct = accuracy.get("accuracy_pct")
         if pct is not None and accuracy.get("total"):
-            header += (f"\n<i>Last {accuracy.get('window_days', 7)}d outlook accuracy: "
-                       f"{pct:.0f}% ({accuracy['correct']}/{accuracy['total']} directional biases)</i>")
+            acc_line = (f"\n<i>Last {accuracy.get('window_days', 7)}d outlook accuracy: "
+                        f"{pct:.0f}% ({accuracy['correct']}/{accuracy['total']} directional biases)</i>")
         elif accuracy.get("building"):
-            header += "\n<i>Outlook accuracy: building — needs a few days of history</i>"
-    blocks = [format_outlook(o) for o in outlooks]
-    send_text(header + "\n\n" + "\n\n".join(blocks))
+            acc_line = "\n<i>Outlook accuracy: building — needs a few days of history</i>"
+    for i, o in enumerate(outlooks):
+        name = o.get("name") or o.get("symbol") or ""
+        header = f"🛰️ <b>CEDORA RADAR</b> · {esc(name)} — 4H / Daily / Weekly"
+        send_text(header + (acc_line if i == 0 else "") + "\n\n" + format_outlook(o))
 
 
 def format_signal(sig: dict) -> str:

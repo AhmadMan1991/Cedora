@@ -70,6 +70,22 @@ def _quiet() -> bool:
     return os.environ.get("QUIET") == "1"
 
 
+def _ams_slot_key() -> str:
+    """Date + 4-hour slot label (07/11/15/19/23) in Europe/Amsterdam, so the
+    outlook posts ONCE per slot even when GitHub delays the scheduled run past
+    the exact hour (a run anywhere in the 11:00-14:59 window still counts as the
+    '11' slot). Falls back to a UTC hourly key if the timezone isn't available."""
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.now(ZoneInfo("Europe/Amsterdam"))
+        h = now.hour
+        slot = ("07" if 7 <= h <= 10 else "11" if 11 <= h <= 14 else
+                "15" if 15 <= h <= 18 else "19" if 19 <= h <= 22 else "23")
+        return now.strftime("%Y-%m-%d") + "-" + slot
+    except Exception:
+        return datetime.now(timezone.utc).strftime("%Y-%m-%d-%H")
+
+
 def _should_notify(key: str, value: str) -> bool:
     """True only if `value` for `key` differs from what we last Telegram-sent,
     or if we haven't sent this key yet today (UTC). Persisted in data/ so it
@@ -262,11 +278,11 @@ def run_outlook_layer():
         print(f"    ⚠ outlook accuracy failed: {e}")
     # Post on every 4-hour run (keyed by date+hour), not once per day, so the
     # outlook refreshes with each scheduled fire (07/11/15/19/23 Amsterdam).
-    if _should_notify("outlook", datetime.now(timezone.utc).strftime("%Y-%m-%d-%H")):
+    if _should_notify("outlook", _ams_slot_key()):
         telegram.send_outlook(outlooks, accuracy)
-        print(f"  📨 outlook sent for {len(outlooks)} symbol(s)")
+        print(f"  📨 outlook sent as {len(outlooks)} message(s) — slot {_ams_slot_key()}")
     else:
-        print("  (outlook already sent today — Telegram skipped)")
+        print("  (outlook already sent this 4-hour slot — Telegram skipped)")
     return outlooks
 
 

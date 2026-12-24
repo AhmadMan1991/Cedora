@@ -121,7 +121,7 @@ EXTRA_MAX_TRADES_PER_DAY = 3   # per-asset daily cap for BTC/EUR (independent of
 # MARKETS; override with a comma list, e.g. OUTLOOK_SYMBOLS="XAUUSD,NAS100,USDJPY,GBPUSD"
 # (each symbol must have a MARKETS entry so the data feed knows its ticker).
 OUTLOOK_SYMBOLS = [s.strip().upper() for s in os.environ.get("OUTLOOK_SYMBOLS", "").split(",") if s.strip()] \
-    or list(MARKETS.keys())
+    or ["XAUUSD", "EURUSD", "NAS100"]
 
 # ── Signal engine (OUTLOOK-DRIVEN) ───────────────────────────────────────────
 # The live trade signals are now generated FROM the outlook (signals.py), not
