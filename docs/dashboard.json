@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 13:33:49.661320+00:00",
+  "updated_at": "2026-12-25 19:45:09.600003+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -22,7 +22,7 @@
         },
         "dollar_bias": "USD_NEUTRAL"
       },
-      "timestamp": "2026-12-25 13:33:44.715783+00:00",
+      "timestamp": "2026-12-25 19:45:05.782068+00:00",
       "chart": null
     }
   ],
@@ -144,7 +144,7 @@
       "GBPUSD": null
     },
     "summary": "1/6 markets reporting. 1 bullish, 0 bearish, 0 neutral. Most extreme: XAUUSD at 20/100 (crowded short).",
-    "timestamp": "2026-12-25 13:33:41.767085+00:00"
+    "timestamp": "2026-12-25 19:45:02.011823+00:00"
   },
   "cot_history": [
     {
@@ -423,13 +423,13 @@
       "bias": "RANGING",
       "reasons": [],
       "timeframe": "1H",
-      "price": 3639.76,
-      "support": 3605.07,
+      "price": 3639.8,
+      "support": 3627.79,
       "resistance": 3663.22,
       "external_high": 3749.85,
       "external_low": 3567.61,
       "bos": null,
-      "updated_at": "2026-12-25 13:33:45.494139+00:00",
+      "updated_at": "2026-12-25 19:45:06.359453+00:00",
       "chart": "charts/scenario_1H.png"
     },
     "4H": {
@@ -439,13 +439,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "4H",
-      "price": 3639.76,
+      "price": 3639.8,
       "support": 3567.61,
       "resistance": 3687.86,
       "external_high": 4066.53,
       "external_low": 3426.48,
       "bos": null,
-      "updated_at": "2026-12-25 13:33:46.130568+00:00",
+      "updated_at": "2026-12-25 19:45:06.751648+00:00",
       "chart": "charts/scenario_4H.png"
     },
     "Daily": {
@@ -454,13 +454,13 @@
         "EMA stack bearish (20<50<200)"
       ],
       "timeframe": "Daily",
-      "price": 3639.76,
+      "price": 3639.8,
       "support": 3426.73,
       "resistance": 4148.95,
       "external_high": 5595.46,
       "external_low": 3426.73,
       "bos": null,
-      "updated_at": "2026-12-25 13:33:46.721822+00:00",
+      "updated_at": "2026-12-25 19:45:07.132078+00:00",
       "chart": "charts/scenario_Daily.png"
     },
     "Weekly": {
@@ -469,13 +469,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "Weekly",
-      "price": 3639.76,
+      "price": 3639.8,
       "support": 3426.73,
       "resistance": 4889.7,
       "external_high": 5595.46,
       "external_low": 1810.46,
       "bos": "BEARISH",
-      "updated_at": "2026-12-25 13:33:47.350899+00:00",
+      "updated_at": "2026-12-25 19:45:07.546511+00:00",
       "chart": "charts/scenario_Weekly.png"
     }
   },
@@ -486,7 +486,7 @@
         "name": "Gold",
         "emoji": "\ud83e\udd47",
         "decimals": 2,
-        "price": 3639.76085,
+        "price": 3639.8006,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -516,13 +516,13 @@
           "pml": 3426.72998,
           "week_high": 3687.85957,
           "week_low": 3567.60532,
-          "h4_high": 3640.56956,
-          "h4_low": 3638.34819,
-          "pos_in_week_pct": 19.3
+          "h4_high": 3640.94979,
+          "h4_low": 3637.1572,
+          "pos_in_week_pct": 19.4
         },
         "scenarios": {
           "bull": {
-            "trigger": 3640.56956,
+            "trigger": 3640.94979,
             "targets": [
               3663.22078,
               3687.85957,
@@ -530,7 +530,7 @@
             ]
           },
           "bear": {
-            "trigger": 3638.34819,
+            "trigger": 3637.1572,
             "targets": [
               3613.8918,
               3605.06979,
@@ -544,7 +544,7 @@
           "used_pct": 8.8,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-25 13:33:47.796140+00:00"
+        "timestamp": "2026-12-25 19:45:07.794511+00:00"
       },
       {
         "symbol": "EURUSD",
@@ -609,7 +609,7 @@
           "used_pct": 53.5,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-25 13:33:48.862709+00:00"
+        "timestamp": "2026-12-25 19:45:08.862009+00:00"
       },
       {
         "symbol": "NAS100",
@@ -673,10 +673,10 @@
           "used_pct": 48.0,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-25 13:33:49.657033+00:00"
+        "timestamp": "2026-12-25 19:45:09.581895+00:00"
       }
     ],
-    "updated_at": "2026-12-25 13:33:49.657439+00:00"
+    "updated_at": "2026-12-25 19:45:09.582241+00:00"
   },
   "outlook_accuracy": {
     "window_days": 7,
