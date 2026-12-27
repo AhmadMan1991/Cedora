@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 09:55:53.429418+00:00",
+  "updated_at": "2026-12-27 09:58:42.621827+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -21,7 +21,7 @@
         },
         "dollar_bias": "USD_WEAK"
       },
-      "timestamp": "2026-12-27 09:55:50.083775+00:00",
+      "timestamp": "2026-12-27 09:58:39.667559+00:00",
       "chart": null
     }
   ],
@@ -143,7 +143,7 @@
       "GBPUSD": null
     },
     "summary": "1/6 markets reporting. 1 bullish, 0 bearish, 0 neutral. Most extreme: XAUUSD at 20/100 (crowded short).",
-    "timestamp": "2026-12-27 09:55:47.374406+00:00"
+    "timestamp": "2026-12-27 09:58:38.075396+00:00"
   },
   "cot_history": [
     {
@@ -422,13 +422,13 @@
       "bias": "RANGING",
       "reasons": [],
       "timeframe": "1H",
-      "price": 3639.69,
+      "price": 3639.77,
       "support": 3633.84,
       "resistance": 3648.0,
       "external_high": 3726.08,
       "external_low": 3567.61,
       "bos": null,
-      "updated_at": "2026-12-27 09:55:50.672385+00:00",
+      "updated_at": "2026-12-27 09:58:40.156729+00:00",
       "chart": "charts/scenario_1H.png"
     },
     "4H": {
@@ -437,13 +437,13 @@
         "EMA stack bearish (20<50<200)"
       ],
       "timeframe": "4H",
-      "price": 3639.69,
+      "price": 3639.77,
       "support": 3567.61,
       "resistance": 3687.86,
       "external_high": 3949.14,
       "external_low": 3426.48,
       "bos": null,
-      "updated_at": "2026-12-27 09:55:50.988038+00:00",
+      "updated_at": "2026-12-27 09:58:40.545913+00:00",
       "chart": "charts/scenario_4H.png"
     },
     "Daily": {
@@ -452,13 +452,13 @@
         "EMA stack bearish (20<50<200)"
       ],
       "timeframe": "Daily",
-      "price": 3639.69,
+      "price": 3639.77,
       "support": 3426.73,
       "resistance": 4148.95,
       "external_high": 5595.46,
       "external_low": 3426.73,
       "bos": null,
-      "updated_at": "2026-12-27 09:55:51.266609+00:00",
+      "updated_at": "2026-12-27 09:58:40.893950+00:00",
       "chart": "charts/scenario_Daily.png"
     },
     "Weekly": {
@@ -467,13 +467,13 @@
         "Structure: lower-highs & lower-lows"
       ],
       "timeframe": "Weekly",
-      "price": 3639.69,
+      "price": 3639.7,
       "support": 3426.73,
       "resistance": 4889.7,
       "external_high": 5595.46,
       "external_low": 1810.46,
       "bos": "BEARISH",
-      "updated_at": "2026-12-27 09:55:51.585782+00:00",
+      "updated_at": "2026-12-27 09:58:41.275945+00:00",
       "chart": "charts/scenario_Weekly.png"
     }
   },
@@ -484,7 +484,7 @@
         "name": "Gold",
         "emoji": "\ud83e\udd47",
         "decimals": 2,
-        "price": 3639.69026,
+        "price": 3639.77493,
         "bias": {
           "label": "BEARISH",
           "icon": "\ud83d\udc3b",
@@ -542,7 +542,7 @@
           "used_pct": 0.4,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-27 09:55:51.774888+00:00"
+        "timestamp": "2026-12-27 09:58:41.570437+00:00"
       },
       {
         "symbol": "EURUSD",
@@ -605,7 +605,7 @@
           "used_pct": 83.0,
           "note": "Roughly two-thirds of the average range used."
         },
-        "timestamp": "2026-12-27 09:55:52.703787+00:00"
+        "timestamp": "2026-12-27 09:58:42.143351+00:00"
       },
       {
         "symbol": "NAS100",
@@ -669,18 +669,18 @@
           "used_pct": 48.0,
           "note": "Room left in the daily range for continuation."
         },
-        "timestamp": "2026-12-27 09:55:53.426206+00:00"
+        "timestamp": "2026-12-27 09:58:42.618147+00:00"
       }
     ],
-    "updated_at": "2026-12-27 09:55:53.426519+00:00"
+    "updated_at": "2026-12-27 09:58:42.618522+00:00"
   },
   "outlook_accuracy": {
     "window_days": 7,
     "days": 19,
     "total": 23,
-    "correct": 10,
+    "correct": 9,
     "neutral": 1,
-    "accuracy_pct": 43.5,
+    "accuracy_pct": 39.1,
     "per_symbol": {
       "BTCUSD": {
         "correct": 1,
@@ -708,9 +708,9 @@
         "pct": 33.3
       },
       "XAUUSD": {
-        "correct": 3,
+        "correct": 2,
         "total": 6,
-        "pct": 50.0
+        "pct": 33.3
       }
     },
     "as_of": "2026-12-27",
