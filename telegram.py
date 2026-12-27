@@ -46,6 +46,17 @@ _BIAS_AR = {
     "NEUTRAL / RANGE": "محايد / عرضي", "NEUTRAL": "محايد",
 }
 _STRUCT_AR = {"BULLISH": "صاعد", "BEARISH": "هابط", "RANGING": "عرضي", "NEUTRAL": "محايد"}
+_ARROW = {"BULLISH": "↑", "BEARISH": "↓", "RANGING": "→", "NEUTRAL": "→"}
+
+
+def _fx(v, d):
+    """Clean price: whole numbers for anything ≥ 100 (gold, indices), the
+    instrument's own decimals only for small FX prices (EUR, GBP)."""
+    if v is None:
+        return "—"
+    v = float(v)
+    dp = 0 if abs(v) >= 100 else min(d, 4)   # whole numbers for big prices; FX capped at 4
+    return f"{v:,.{dp}f}"
 _NAME_AR = {"Gold": "الذهب", "Euro": "اليورو", "Nasdaq 100": "ناسداك 100",
             "Bitcoin": "بيتكوين", "USD/JPY": "دولار/ين", "GBP/USD": "باوند/دولار"}
 _VOLNOTE_AR = {
@@ -61,27 +72,26 @@ def format_outlook_ar(o: dict) -> str:
     (numbers, symbols and PDH/PDL/PWH/PWL kept as standard trading tokens)."""
     d = o.get("decimals", 2)
     def fx(v):
-        return "—" if v is None else f"{float(v):,.{d}f}"
+        return _fx(v, d)
     b, s, lv, sc, vol = o["bias"], o["structure"], o["levels"], o["scenarios"], o["volatility"]
     def tgts(t):
-        return "، ".join(fx(x) for x in t) if t else "هدف مفتوح"
-    def sa(x):
-        return _STRUCT_AR.get(x, x)
+        return " · ".join(fx(x) for x in t) if t else "مفتوح"
+    def arw(x):
+        return _ARROW.get(x, "→")
     name_ar = _NAME_AR.get(o.get("name", ""), o.get("name", ""))
     bias_ar = _BIAS_AR.get(b["label"], b["label"])
     lines = [
-        f"{b['icon']} <b>{esc(name_ar)} ({esc(o['symbol'])})</b> — <b>{esc(bias_ar)}</b>",
-        f"<i>السعر {fx(o['price'])} · الانحياز {b['norm']:+.2f}</i>",
-        f"<b>الهيكل</b>: 4H {esc(sa(s['h4']))} · يومي {esc(sa(s['daily']))} · أسبوعي {esc(sa(s['weekly']))}",
-        f"<b>المستويات</b>: PDH {fx(lv['pdh'])} · PDL {fx(lv['pdl'])} · PWH {fx(lv['pwh'])} · PWL {fx(lv['pwl'])}",
+        f"{o.get('emoji','')} <b>{esc(name_ar)}</b> ({esc(o['symbol'])}) · <b>{esc(bias_ar)}</b>",
+        f"السعر <b>{fx(o['price'])}</b> · الانحياز {b['norm']:+.2f}",
+        f"4H {arw(s['h4'])} · يومي {arw(s['daily'])} · أسبوعي {arw(s['weekly'])}",
+        f"PDH {fx(lv['pdh'])} · PDL {fx(lv['pdl'])} · PWH {fx(lv['pwh'])} · PWL {fx(lv['pwl'])}",
     ]
     if sc["bull"]["trigger"] is not None:
-        lines.append(f"🐂 فوق <b>{fx(sc['bull']['trigger'])}</b> — الأهداف: {tgts(sc['bull']['targets'])}")
+        lines.append(f"▲ فوق <b>{fx(sc['bull']['trigger'])}</b> → {tgts(sc['bull']['targets'])}")
     if sc["bear"]["trigger"] is not None:
-        lines.append(f"🐻 تحت <b>{fx(sc['bear']['trigger'])}</b> — الأهداف: {tgts(sc['bear']['targets'])}")
+        lines.append(f"▼ تحت <b>{fx(sc['bear']['trigger'])}</b> → {tgts(sc['bear']['targets'])}")
     if vol["used_pct"] is not None:
-        note_ar = _VOLNOTE_AR.get(vol.get("note", ""), vol.get("note", ""))
-        lines.append(f"<i>استخدام المدى (ADR) {vol['used_pct']:.0f}% — {esc(note_ar)}</i>")
+        lines.append(f"ADR {vol['used_pct']:.0f}%")
     return "\n".join(lines)
 
 
@@ -89,22 +99,24 @@ def format_outlook(o: dict) -> str:
     """One symbol's 4H/Daily/Weekly structural outlook (see outlook.py)."""
     d = o.get("decimals", 2)
     def fx(v):
-        return "—" if v is None else f"{float(v):,.{d}f}"
+        return _fx(v, d)
     b, s, lv, sc, vol = o["bias"], o["structure"], o["levels"], o["scenarios"], o["volatility"]
     def tgts(t):
-        return ", ".join(fx(x) for x in t) if t else "open air"
+        return " · ".join(fx(x) for x in t) if t else "open"
+    def arw(x):
+        return _ARROW.get(x, "→")
     lines = [
-        f"{b['icon']} <b>{esc(o['name'])} ({esc(o['symbol'])})</b> — <b>{esc(b['label'])}</b>",
-        f"<i>Price {fx(o['price'])} · bias {b['norm']:+.2f}</i>",
-        f"<b>Structure</b>: 4H {esc(s['h4'])} · D {esc(s['daily'])} · W {esc(s['weekly'])}",
-        f"<b>Levels</b>: PDH {fx(lv['pdh'])} · PDL {fx(lv['pdl'])} · PWH {fx(lv['pwh'])} · PWL {fx(lv['pwl'])}",
+        f"{o.get('emoji','')} <b>{esc(o['name'])}</b> ({esc(o['symbol'])}) · <b>{esc(b['label'])}</b>",
+        f"Price <b>{fx(o['price'])}</b> · Bias {b['norm']:+.2f}",
+        f"4H {arw(s['h4'])} · D {arw(s['daily'])} · W {arw(s['weekly'])}",
+        f"PDH {fx(lv['pdh'])} · PDL {fx(lv['pdl'])} · PWH {fx(lv['pwh'])} · PWL {fx(lv['pwl'])}",
     ]
     if sc["bull"]["trigger"] is not None:
-        lines.append(f"🐂 Above <b>{fx(sc['bull']['trigger'])}</b> → {tgts(sc['bull']['targets'])}")
+        lines.append(f"▲ Above <b>{fx(sc['bull']['trigger'])}</b> → {tgts(sc['bull']['targets'])}")
     if sc["bear"]["trigger"] is not None:
-        lines.append(f"🐻 Below <b>{fx(sc['bear']['trigger'])}</b> → {tgts(sc['bear']['targets'])}")
+        lines.append(f"▼ Below <b>{fx(sc['bear']['trigger'])}</b> → {tgts(sc['bear']['targets'])}")
     if vol["used_pct"] is not None:
-        lines.append(f"<i>ADR used {vol['used_pct']:.0f}% — {esc(vol['note'])}</i>")
+        lines.append(f"ADR {vol['used_pct']:.0f}%")
     return "\n".join(lines)
 
 
@@ -125,11 +137,9 @@ def send_outlook(outlooks: list[dict], accuracy: dict | None = None):
             acc_en = "\n<i>Outlook accuracy: building — needs a few days of history</i>"
             acc_ar = "\n<i>دقة التحليل: قيد التجميع…</i>"
     for i, o in enumerate(outlooks):
-        name = o.get("name") or o.get("symbol") or ""
-        head_en = f"🛰️ <b>CEDORA RADAR</b> · {esc(name)} — 4H / Daily / Weekly"
-        en = head_en + (acc_en if i == 0 else "") + "\n\n" + format_outlook(o)
-        ar = "🇸🇦 <b>التحليل بالعربية</b>\n" + format_outlook_ar(o) + (acc_ar if i == 0 else "")
-        send_text(en + "\n\n━━━━━━━━━━\n\n" + ar)
+        en = "🛰️ <b>CEDORA RADAR</b>" + (acc_en if i == 0 else "") + "\n" + format_outlook(o)
+        ar = format_outlook_ar(o) + (acc_ar if i == 0 else "")
+        send_text(en + "\n──────\n" + ar)
 
 
 def format_signal(sig: dict) -> str:
