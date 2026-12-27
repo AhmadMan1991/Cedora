@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 23:53:14.464060+00:00",
+  "updated_at": "2026-12-27 05:56:45.183694+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -720,43 +720,16 @@
   "news": {
     "events": [
       {
-        "impact": "medium",
-        "title": "CB Consumer Confidence",
-        "currency": "USD",
-        "time": "2026-12-22 15:00:00+00:00",
-        "forecast": "101.6",
-        "previous": "103.3",
-        "actual": null
-      },
-      {
         "impact": "high",
-        "title": "Core PCE Price Index m/m",
+        "title": "FOMC Meeting Minutes",
         "currency": "USD",
-        "time": "2026-12-23 13:30:00+00:00",
-        "forecast": "0.2%",
-        "previous": "0.3%",
-        "actual": "0.2%"
-      },
-      {
-        "impact": "high",
-        "title": "Final GDP q/q",
-        "currency": "USD",
-        "time": "2026-12-23 13:30:00+00:00",
-        "forecast": "4.3%",
-        "previous": "4.3%",
+        "time": "2026-12-30 19:00:00+00:00",
+        "forecast": "",
+        "previous": "",
         "actual": null
-      },
-      {
-        "impact": "medium",
-        "title": "Final GDP Price Index q/q",
-        "currency": "USD",
-        "time": "2026-12-23 13:30:00+00:00",
-        "forecast": "1.9%",
-        "previous": "1.9%",
-        "actual": "2.0%"
       }
     ],
-    "updated_at": "2026-12-23 17:28:40.999781+00:00"
+    "updated_at": "2026-12-27 05:56:45.183615+00:00"
   },
   "cot_detail": {
     "order": [
