@@ -125,20 +125,7 @@ def send_outlook(outlooks: list[dict], accuracy: dict | None = None):
     combined report). The rolling accuracy line rides on the first message only."""
     if not outlooks:
         return
-    acc_en = acc_ar = ""
-    if accuracy:
-        pct = accuracy.get("accuracy_pct")
-        if pct is not None and accuracy.get("total"):
-            acc_en = (f"\n<i>Last {accuracy.get('window_days', 7)}d outlook accuracy: "
-                      f"{pct:.0f}% ({accuracy['correct']}/{accuracy['total']} directional biases)</i>")
-            acc_ar = (f"\n<i>دقة التحليل آخر {accuracy.get('window_days', 7)} أيام: "
-                      f"{pct:.0f}% ({accuracy['correct']}/{accuracy['total']})</i>")
-        elif accuracy.get("building"):
-            acc_en = "\n<i>Outlook accuracy: building — needs a few days of history</i>"
-            acc_ar = "\n<i>دقة التحليل: قيد التجميع…</i>"
-    for i, o in enumerate(outlooks):
-        # English card as an IMAGE; Arabic outlook text as the caption.
-        caption = "🛰️ <b>CEDORA RADAR</b>\n" + format_outlook_ar(o) + (acc_ar if i == 0 else "")
+    for o in outlooks:
         try:
             from outlook_card import render_card
             png = render_card(o)
@@ -149,11 +136,10 @@ def send_outlook(outlooks: list[dict], accuracy: dict | None = None):
                 (cdir / f"outlook_{o.get('symbol', 'x')}.png").write_bytes(png)
             except Exception:
                 pass
-            send_photo(png, caption=caption)
+            send_photo(png)   # image only — no caption
         except Exception as e:
             print(f"  ⚠ outlook card failed for {o.get('symbol')}: {e} — text fallback")
-            en = "🛰️ <b>CEDORA RADAR</b>" + (acc_en if i == 0 else "") + "\n" + format_outlook(o)
-            send_text(en + "\n──────\n" + format_outlook_ar(o) + (acc_ar if i == 0 else ""))
+            send_text("🛰️ <b>CEDORA RADAR</b>\n" + format_outlook(o))
 
 
 def format_signal(sig: dict) -> str:
