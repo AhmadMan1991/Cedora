@@ -113,8 +113,8 @@ def render_card(o: dict) -> bytes:
         px = L + max(0.0, min(1.0, float(pw) / 100.0)) * (Rr - L)
         ax.add_patch(Circle((px, sy + 0.006), 0.014, fc=YELLOW, ec=BG, lw=1.5, zorder=5))
         ax.set_aspect("auto")
-    ax.text(L, 0.612, f"Position in this week's range: {fx(pw) if pw is not None else '—'}%",
-            color=MUTED, fontsize=12.5, va="center")
+    ax.text(L, 0.612, f"Position in this week's range: {float(pw):.0f}%" if pw is not None
+            else "Position in this week's range: —", color=MUTED, fontsize=12.5, va="center")
 
     # ── levels grid ──────────────────────────────────────────────────────
     def pair(y, l1, v1, l2, v2):
