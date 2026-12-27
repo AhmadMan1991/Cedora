@@ -137,9 +137,23 @@ def send_outlook(outlooks: list[dict], accuracy: dict | None = None):
             acc_en = "\n<i>Outlook accuracy: building — needs a few days of history</i>"
             acc_ar = "\n<i>دقة التحليل: قيد التجميع…</i>"
     for i, o in enumerate(outlooks):
-        en = "🛰️ <b>CEDORA RADAR</b>" + (acc_en if i == 0 else "") + "\n" + format_outlook(o)
-        ar = format_outlook_ar(o) + (acc_ar if i == 0 else "")
-        send_text(en + "\n──────\n" + ar)
+        # English card as an IMAGE; Arabic outlook text as the caption.
+        caption = "🛰️ <b>CEDORA RADAR</b>\n" + format_outlook_ar(o) + (acc_ar if i == 0 else "")
+        try:
+            from outlook_card import render_card
+            png = render_card(o)
+            try:  # keep a copy in the repo (viewable; refine the design)
+                from pathlib import Path
+                cdir = Path(__file__).parent / "docs" / "charts"
+                cdir.mkdir(parents=True, exist_ok=True)
+                (cdir / f"outlook_{o.get('symbol', 'x')}.png").write_bytes(png)
+            except Exception:
+                pass
+            send_photo(png, caption=caption)
+        except Exception as e:
+            print(f"  ⚠ outlook card failed for {o.get('symbol')}: {e} — text fallback")
+            en = "🛰️ <b>CEDORA RADAR</b>" + (acc_en if i == 0 else "") + "\n" + format_outlook(o)
+            send_text(en + "\n──────\n" + format_outlook_ar(o) + (acc_ar if i == 0 else ""))
 
 
 def format_signal(sig: dict) -> str:
