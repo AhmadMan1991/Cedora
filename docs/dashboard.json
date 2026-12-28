@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 16:22:06.530729+00:00",
+  "updated_at": "2026-12-28 22:38:00.347835+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -722,6 +722,15 @@
   "news": {
     "events": [
       {
+        "impact": "medium",
+        "title": "President Trump Speaks",
+        "currency": "USD",
+        "time": "2026-12-28 14:30:00+00:00",
+        "forecast": "",
+        "previous": "",
+        "actual": null
+      },
+      {
         "impact": "high",
         "title": "FOMC Meeting Minutes",
         "currency": "USD",
@@ -731,7 +740,7 @@
         "actual": null
       }
     ],
-    "updated_at": "2026-12-27 05:56:45.183615+00:00"
+    "updated_at": "2026-12-28 22:38:00.347783+00:00"
   },
   "cot_detail": {
     "order": [
