@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 03:20:48.461771+00:00",
+  "updated_at": "2027-01-02 07:49:34.050285+00:00",
   "signals": [],
   "forecasts": [
     {
@@ -723,9 +723,18 @@
         "forecast": "",
         "previous": "",
         "actual": null
+      },
+      {
+        "impact": "medium",
+        "title": "President Trump Speaks",
+        "currency": "USD",
+        "time": "2027-01-02 14:00:00+00:00",
+        "forecast": "",
+        "previous": "",
+        "actual": null
       }
     ],
-    "updated_at": "2026-12-28 22:38:00.347783+00:00"
+    "updated_at": "2027-01-02 07:49:34.050232+00:00"
   },
   "cot_detail": {
     "order": [
